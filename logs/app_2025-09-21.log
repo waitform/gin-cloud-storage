@@ -1,0 +1,6 @@
+[2025-09-21 14:10:31] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-21 14:10:31] [INFO] [main.go:38] Application starting...
+[2025-09-21 14:10:31] [DEBUG] [database.go:23] Initializing database connection
+[2025-09-21 14:10:31] [INFO] [database.go:29] Connecting to MySQL database
+[2025-09-21 14:10:41] [ERROR] [database.go:33] Failed to connect to database: dial tcp: lookup db on 127.0.0.53:53: server misbehaving
+[2025-09-21 14:10:41] [ERROR] [main.go:44] Failed to initialize database: dial tcp: lookup db on 127.0.0.53:53: server misbehaving

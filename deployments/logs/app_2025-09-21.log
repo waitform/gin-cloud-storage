@@ -1,0 +1,21 @@
+[2025-09-21 06:40:51] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-21 06:40:51] [INFO] [main.go:39] Application starting...
+[2025-09-21 06:40:51] [INFO] [database.go:30] Connecting to MySQL database
+[2025-09-21 06:40:51] [INFO] [database.go:48] Database connection established successfully
+[2025-09-21 06:40:51] [INFO] [database.go:56] Database auto migration completed
+[2025-09-21 06:40:51] [INFO] [main.go:48] Database initialized successfully
+[2025-09-21 06:40:51] [INFO] [database.go:107] Test user already exists
+[2025-09-21 06:40:51] [INFO] [database.go:129] Root folder already exists
+[2025-09-21 06:40:51] [INFO] [main.go:60] Test data setup completed
+[2025-09-21 06:40:51] [INFO] [main.go:87] Starting service layer function tests...
+[2025-09-21 06:40:51] [INFO] [main.go:95] Test user retrieved: ID=1, Username=testuser
+[2025-09-21 06:40:51] [INFO] [folder_service.go:75] Folder created successfully, ID: 4, Name: Test Folder
+[2025-09-21 06:40:51] [INFO] [main.go:103] Folder created: ID=4, Name=Test Folder
+[2025-09-21 06:40:51] [INFO] [folder_service.go:28] Retrieved 4 root folders for user 1
+[2025-09-21 06:40:51] [INFO] [main.go:111] Retrieved 4 root folders
+[2025-09-21 06:40:51] [INFO] [file_service.go:78] File saved successfully to uploads/user_1/230b8ef6-f54b-40bc-91e5-4a9d3d00448b.txt
+[2025-09-21 06:40:51] [INFO] [file_service.go:112] File uploaded successfully, ID: 2, Name: 899c79d8-edf2-4501-a99b-d3f72497bc07.txt
+[2025-09-21 06:40:51] [INFO] [main.go:160] File uploaded successfully: ID=2, Name=899c79d8-edf2-4501-a99b-d3f72497bc07.txt, Path=uploads/user_1/230b8ef6-f54b-40bc-91e5-4a9d3d00448b.txt
+[2025-09-21 06:40:51] [INFO] [file_service.go:166] File retrieved successfully, ID: 2, Name: 899c79d8-edf2-4501-a99b-d3f72497bc07.txt
+[2025-09-21 06:40:51] [INFO] [main.go:169] File retrieved successfully: ID=2, Name=899c79d8-edf2-4501-a99b-d3f72497bc07.txt
+[2025-09-21 06:40:51] [INFO] [main.go:172] Service layer function tests completed

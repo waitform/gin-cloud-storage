@@ -1,0 +1,16 @@
+server:
+  port: ":8080"
+  mode: "debug"
+
+database:
+  type: "mysql"
+  dsn: "clouduser:cloudpass@tcp(db:3306)/cloudstorage?charset=utf8mb4&parseTime=True&loc=Local"
+
+storage:
+  upload_path: "uploads"
+  user_dir_pattern: "user_%d"  # 用户目录命名模式，%d会被用户ID替换
+  default_quota: "1073741824"  # 1GB in bytes
+
+log:
+  level: "DEBUG"
+  path: "logs"

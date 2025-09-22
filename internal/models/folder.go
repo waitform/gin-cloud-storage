@@ -20,6 +20,32 @@ func CreateFolder(db *gorm.DB, folder *Folder) error {
 	return db.Create(folder).Error
 }
 
+// CreateRootFolderForUser 为用户创建根目录
+func CreateRootFolderForUser(db *gorm.DB, userID uint) (*Folder, error) {
+	// 检查根目录是否已存在
+	var count int64
+	err := db.Model(&Folder{}).Where("user_id = ? AND parent_id IS NULL", userID).Count(&count).Error
+	if err != nil {
+		return nil, err
+	}
+
+	if count > 0 {
+		// 根目录已存在，返回现有根目录
+		var rootFolder Folder
+		err := db.Where("user_id = ? AND parent_id IS NULL", userID).First(&rootFolder).Error
+		return &rootFolder, err
+	}
+
+	// 创建根目录
+	rootFolder := &Folder{
+		Name:   "Root",
+		UserID: userID,
+	}
+
+	err = CreateFolder(db, rootFolder)
+	return rootFolder, err
+}
+
 // GetFolderByID 根据ID获取文件夹
 func GetFolderByID(db *gorm.DB, id uint) (*Folder, error) {
 	var folder Folder

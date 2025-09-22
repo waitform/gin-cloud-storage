@@ -47,6 +47,12 @@ func (s *StorageService) EnsureUploadDirectory() error {
 	return os.MkdirAll(s.config.Storage.UploadPath, os.ModePerm)
 }
 
+// EnsureUserDirectory 确保用户目录存在
+func (s *StorageService) EnsureUserDirectory(userID uint) error {
+	userPath := s.GetUserStoragePath(userID)
+	return os.MkdirAll(userPath, os.ModePerm)
+}
+
 // GetUserDirectoryInfo 获取用户目录信息
 func (s *StorageService) GetUserDirectoryInfo(userID uint) (string, error) {
 	userPath := s.GetUserStoragePath(userID)

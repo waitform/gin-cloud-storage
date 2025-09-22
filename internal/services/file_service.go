@@ -3,10 +3,8 @@ package services
 import (
 	"fmt"
 	"io"
-	"mime/multipart"
 	"os"
 	"path/filepath"
-	"strconv"
 
 	"github.com/google/uuid"
 	"gorm.io/gorm"
@@ -16,100 +14,73 @@ import (
 )
 
 type FileService struct {
-	db *gorm.DB
+	db             *gorm.DB
+	storageService *StorageService
 }
 
-func NewFileService(db *gorm.DB) *FileService {
-	return &FileService{db: db}
+func NewFileService(db *gorm.DB, storageService *StorageService) *FileService {
+	return &FileService{db: db, storageService: storageService}
 }
 
 // UploadFile 上传文件
-func (s *FileService) UploadFile(file *multipart.FileHeader, folderID uint, userID uint) (*models.File, error) {
-	utils.Debug("Starting file upload process for user %d, folder %d", userID, folderID)
-
-	// 检查用户是否有足够的存储空间
-	hasEnough, err := models.HasEnoughStorage(s.db, userID, file.Size)
+// UploadFile 保存文件并创建记录
+func (s *FileService) UploadFile(
+	src io.ReadCloser,
+	filename string,
+	filesize int64,
+	folderID, userID uint,
+) (*models.File, error) {
+	//确保文件流关闭
+	defer src.Close()
+	// 1. 检查存储空间
+	hasEnough, err := models.HasEnoughStorage(s.db, userID, filesize)
 	if err != nil {
-		utils.Error("Failed to check storage space for user %d: %v", userID, err)
 		return nil, err
 	}
-
 	if !hasEnough {
-		utils.Warn("Insufficient storage space for user %d", userID)
 		return nil, fmt.Errorf("insufficient storage space")
 	}
 
-	//将文件拷贝到磁盘
-
-	// 生成唯一文件名
-	ext := filepath.Ext(file.Filename)
+	// 2. 生成唯一文件名
+	ext := filepath.Ext(filename)
 	uuidFilename := fmt.Sprintf("%s%s", uuid.New().String(), ext)
-	utils.Debug("Generated UUID filename: %s", uuidFilename)
 
-	// 为用户创建独立的存储目录
-	userDir := filepath.Join("uploads", "user_"+strconv.FormatUint(uint64(userID), 10))
-	if err := os.MkdirAll(userDir, os.ModePerm); err != nil {
-		utils.Error("Failed to create user directory %s: %v", userDir, err)
-		return nil, err
-	}
-	utils.Debug("User directory ensured: %s", userDir)
+	userDir := s.storageService.GetUserStoragePath(userID)
 
-	// 保存文件到用户目录
+	// 4. 拷贝文件到目标路径
 	dst := filepath.Join(userDir, uuidFilename)
-	src, err := file.Open()
-	if err != nil {
-		utils.Error("Failed to open uploaded file: %v", err)
-		return nil, err
-	}
-	defer src.Close()
-
 	out, err := os.Create(dst)
 	if err != nil {
-		utils.Error("Failed to create destination file %s: %v", dst, err)
 		return nil, err
 	}
 	defer out.Close()
 
-	_, err = io.Copy(out, src)
-	if err != nil {
-		utils.Error("Failed to copy file data to %s: %v", dst, err)
+	if _, err = io.Copy(out, src); err != nil {
 		return nil, err
 	}
-	utils.Info("File saved successfully to %s", dst)
 
-	// 创建文件记录
+	// 5. 创建文件记录
 	fileModel := &models.File{
-		Name:     file.Filename,
+		Name:     filename,
 		Path:     dst,
 		FolderID: folderID,
 		UserID:   userID,
-		Size:     file.Size,
+		Size:     filesize,
 	}
 
 	err = s.db.Transaction(func(tx *gorm.DB) error {
-		// 创建文件记录
 		if err := models.CreateFile(tx, fileModel); err != nil {
-			utils.Error("Failed to create file record in database: %v", err)
 			return err
 		}
-
-		// 更新用户已使用存储空间
-		if err := models.UpdateStorageUsed(tx, userID, file.Size); err != nil {
-			utils.Error("Failed to update user storage usage for user %d: %v", userID, err)
+		if err := models.UpdateStorageUsed(tx, userID, filesize); err != nil {
 			return err
 		}
-
 		return nil
 	})
-
 	if err != nil {
-		// 如果数据库操作失败，删除已上传的文件
-		utils.Warn("Database operation failed, removing file %s", dst)
-		os.Remove(dst)
+		os.Remove(dst) // 数据库失败时清理文件
 		return nil, err
 	}
-
-	utils.Info("File uploaded successfully, ID: %d, Name: %s", fileModel.ID, fileModel.Name)
 
 	return fileModel, nil
 }

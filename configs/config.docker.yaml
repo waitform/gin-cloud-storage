@@ -6,6 +6,11 @@ database:
   type: mysql
   dsn: "clouduser:cloudpassword@tcp(db:3306)/cloudstorage?charset=utf8mb4&parseTime=True&loc=Local"
 
+redis:
+  addr: "redis:6379"
+  password: ""
+  db: 0
+
 storage:
   user_dir_pattern: "uploads/user_{userID}"
   default_quota: "1073741824"  # 1GB in bytes

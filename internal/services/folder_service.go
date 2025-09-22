@@ -67,6 +67,7 @@ func (s *FolderService) CreateFolder(name string, parentID *uint, userID uint) (
 		ParentID: parentID,
 		UserID:   userID,
 	}
+	// 检查父目录是否属于当前用户
 	if parentID != nil {
 		parent, err := models.GetFolderByID(s.db, *parentID)
 		if err != nil {
@@ -76,6 +77,7 @@ func (s *FolderService) CreateFolder(name string, parentID *uint, userID uint) (
 			return nil, fmt.Errorf("父目录不属于当前用户")
 		}
 	}
+
 	if err := models.CreateFolder(s.db, folder); err != nil {
 		utils.Error("Failed to create folder '%s' under parent %d for user %d: %v", name, parentID, userID, err)
 		return nil, err

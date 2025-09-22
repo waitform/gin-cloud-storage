@@ -12,6 +12,7 @@ type Config struct {
 	Database DatabaseConfig `mapstructure:"database"`
 	Storage  StorageConfig  `mapstructure:"storage"`
 	Log      LogConfig      `mapstructure:"log"`
+	Redis    RedisConfig    `mapstructure:"redis"`
 }
 
 type ServerConfig struct {
@@ -33,6 +34,12 @@ type StorageConfig struct {
 type LogConfig struct {
 	Level string `mapstructure:"level"`
 	Path  string `mapstructure:"path"`
+}
+
+type RedisConfig struct {
+	Addr     string `mapstructure:"addr"`
+	Password string `mapstructure:"password"`
+	DB       int    `mapstructure:"db"`
 }
 
 var config *Config
@@ -60,6 +67,9 @@ func LoadConfig() *Config {
 	viper.SetDefault("storage.default_quota", "1073741824") // 1GB, 作为字符串
 	viper.SetDefault("log.level", "INFO")
 	viper.SetDefault("log.path", "logs")
+	viper.SetDefault("redis.addr", "") // 默认不启用Redis
+	viper.SetDefault("redis.password", "")
+	viper.SetDefault("redis.db", 0)
 
 	// 读取配置文件
 	if err := viper.ReadInConfig(); err != nil {

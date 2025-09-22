@@ -24,8 +24,21 @@ func NewFolderController(folderService *services.FolderService) *FolderControlle
 func (c *FolderController) GetRootFolders(ctx *gin.Context) {
 	utils.Debug("Handling get root folders request")
 
-	// 暂时使用测试用户ID，实际应该从JWT token中获取
-	userID := uint(1)
+	// 从JWT token中获取用户ID
+	userIDValue, exists := ctx.Get("user_id")
+	if !exists {
+		utils.Error("User ID not found in context")
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "用户未认证"})
+		return
+	}
+
+	userID, ok := userIDValue.(uint)
+	if !ok {
+		utils.Error("Failed to convert user ID to uint")
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "用户ID类型错误"})
+		return
+	}
+
 	utils.Info("Getting root folders for user %d", userID)
 
 	folders, err := c.folderService.GetRootFolders(userID)
@@ -50,12 +63,34 @@ func (c *FolderController) GetFolder(ctx *gin.Context) {
 		return
 	}
 
+	// 从JWT token中获取用户ID
+	userIDValue, exists := ctx.Get("user_id")
+	if !exists {
+		utils.Error("User ID not found in context")
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "用户未认证"})
+		return
+	}
+
+	userID, ok := userIDValue.(uint)
+	if !ok {
+		utils.Error("Failed to convert user ID to uint")
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "用户ID类型错误"})
+		return
+	}
+
 	utils.Info("Getting folder with ID %d", uint(folderID))
 
 	folder, err := c.folderService.GetFolderByID(uint(folderID))
 	if err != nil {
 		utils.Error("Failed to get folder with ID %d: %v", uint(folderID), err)
 		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+
+	// 验证文件夹是否属于当前用户
+	if folder.UserID != userID {
+		utils.Warn("User %d attempted to access folder %d belonging to user %d", userID, folder.ID, folder.UserID)
+		ctx.JSON(http.StatusForbidden, gin.H{"error": "无权访问此文件夹"})
 		return
 	}
 
@@ -78,8 +113,21 @@ func (c *FolderController) CreateFolder(ctx *gin.Context) {
 		return
 	}
 
-	// 暂时使用测试用户ID，实际应该从JWT token中获取
-	userID := uint(1)
+	// 从JWT token中获取用户ID
+	userIDValue, exists := ctx.Get("user_id")
+	if !exists {
+		utils.Error("User ID not found in context")
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "用户未认证"})
+		return
+	}
+
+	userID, ok := userIDValue.(uint)
+	if !ok {
+		utils.Error("Failed to convert user ID to uint")
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "用户ID类型错误"})
+		return
+	}
+
 	utils.Info("Creating folder '%s' under parent %d for user %d", req.Name, req.ParentID, userID)
 
 	folder, err := c.folderService.CreateFolder(req.Name, &req.ParentID, userID)

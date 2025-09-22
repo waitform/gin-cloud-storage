@@ -6,19 +6,22 @@ import (
 
 	"github.com/gin-gonic/gin"
 
+	"gin-cloud-storage/internal/models"
 	"gin-cloud-storage/internal/services"
 	"gin-cloud-storage/internal/utils"
 )
 
 type FileController struct {
-	fileService   *services.FileService
-	folderService *services.FolderService
+	fileService    *services.FileService
+	folderService  *services.FolderService
+	storageService *services.StorageService
 }
 
-func NewFileController(fileService *services.FileService, folderService *services.FolderService) *FileController {
+func NewFileController(fileService *services.FileService, folderService *services.FolderService, storageService *services.StorageService) *FileController {
 	return &FileController{
-		fileService:   fileService,
-		folderService: folderService,
+		fileService:    fileService,
+		folderService:  folderService,
+		storageService: storageService,
 	}
 }
 
@@ -34,52 +37,78 @@ func NewFileController(fileService *services.FileService, folderService *service
 // @Failure 400 {object} map[string]interface{}
 // @Failure 500 {object} map[string]interface{}
 // @Router /files/upload [post]
-func (c *FileController) UploadFile(ctx *gin.Context) {
+func (c *FileController) UploadFiles(ctx *gin.Context) {
 	utils.Debug("Handling file upload request")
-	
+
 	// 获取上传的文件
-	file, err := ctx.FormFile("file")
+	form, err := ctx.MultipartForm()
 	if err != nil {
-		utils.Warn("File is required in upload request")
-		ctx.JSON(http.StatusBadRequest, gin.H{"error": "File is required"})
+		utils.Error("Failed to parse form data: %v", err)
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Failed to parse form data"})
 		return
 	}
+	files := form.File["files"]
 
 	// 获取文件夹ID（可选）
-	folderIDStr := ctx.PostForm("folder_id")
-	var folderID uint
-	if folderIDStr != "" {
-		id, err := strconv.ParseUint(folderIDStr, 10, 32)
-		if err != nil {
-			utils.Warn("Invalid folder ID provided: %s", folderIDStr)
-			ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid folder ID"})
-			return
-		}
-		folderID = uint(id)
-		
-		// 验证文件夹是否存在
-		_, err = c.folderService.GetFolderByID(folderID)
-		if err != nil {
-			utils.Warn("Folder not found with ID: %d", folderID)
-			ctx.JSON(http.StatusBadRequest, gin.H{"error": "Folder not found"})
-			return
-		}
-	}
+	folderID, _ := strconv.ParseUint(ctx.PostForm("folder_id"), 10, 32)
 
-	// 暂时使用测试用户ID，实际应该从JWT token中获取
-	userID := uint(1)
-	utils.Info("Uploading file '%s' (size: %d) to folder %d for user %d", file.Filename, file.Size, folderID, userID)
-
-	// 上传文件
-	fileModel, err := c.fileService.UploadFile(file, folderID, userID)
-	if err != nil {
-		utils.Error("Failed to upload file '%s': %v", file.Filename, err)
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+	// 从JWT token中获取用户ID
+	userIDValue, exists := ctx.Get("user_id")
+	if !exists {
+		utils.Error("User ID not found in context")
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "用户未认证"})
 		return
 	}
 
-	utils.Info("File uploaded successfully, ID: %d, Name: %s", fileModel.ID, fileModel.Name)
-	ctx.JSON(http.StatusCreated, fileModel)
+	userID, ok := userIDValue.(uint)
+	if !ok {
+		utils.Error("Failed to convert user ID to uint")
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "用户ID类型错误"})
+		return
+	}
+
+	// 如果指定了文件夹ID，则验证文件夹是否属于当前用户
+	if folderID > 0 {
+		folder, err := c.folderService.GetFolderByID(uint(folderID))
+		if err != nil {
+			utils.Error("Failed to get folder with ID %d: %v", uint(folderID), err)
+			ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to get folder"})
+			return
+		}
+		if folder.UserID != userID {
+			utils.Error("User %d does not have permission to access folder %d", userID, folderID)
+			ctx.JSON(http.StatusForbidden, gin.H{"error": "Forbidden"})
+			return
+		}
+	} else {
+		utils.Info("No folder ID specified")
+		ctx.JSON(http.StatusOK, gin.H{"message": "No folder ID specified"})
+		return
+	}
+
+	var uploaded []*models.File
+	// 上传文件
+	for _, file := range files {
+		src, err := file.Open()
+		utils.Info("Uploading file '%s' (size: %d) to folder %d for user %d", file.Filename, file.Size, folderID, userID)
+		if err != nil {
+			utils.Error("Failed to open uploaded file: %v", err)
+			ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to open uploaded file"})
+			return
+		}
+		defer src.Close()
+
+		fileModel, err := c.fileService.UploadFile(src, file.Filename, file.Size, uint(folderID), userID)
+		if err != nil {
+			utils.Error("Failed to upload file '%s': %v", file.Filename, err)
+			ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+		utils.Info("File uploaded successfully, ID: %d, Name: %s", fileModel.ID, fileModel.Name)
+		uploaded = append(uploaded, fileModel)
+	}
+
+	ctx.JSON(http.StatusCreated, uploaded)
 }
 
 // DownloadFile 下载文件
@@ -96,7 +125,7 @@ func (c *FileController) UploadFile(ctx *gin.Context) {
 // @Router /files/{id}/download [get]
 func (c *FileController) DownloadFile(ctx *gin.Context) {
 	utils.Debug("Handling file download request")
-	
+
 	fileID, err := strconv.ParseUint(ctx.Param("id"), 10, 32)
 	if err != nil {
 		utils.Warn("Invalid file ID provided: %s", ctx.Param("id"))
@@ -104,8 +133,21 @@ func (c *FileController) DownloadFile(ctx *gin.Context) {
 		return
 	}
 
-	// 暂时使用测试用户ID，实际应该从JWT token中获取
-	userID := uint(1)
+	// 从JWT token中获取用户ID
+	userIDValue, exists := ctx.Get("user_id")
+	if !exists {
+		utils.Error("User ID not found in context")
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "用户未认证"})
+		return
+	}
+
+	userID, ok := userIDValue.(uint)
+	if !ok {
+		utils.Error("Failed to convert user ID to uint")
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "用户ID类型错误"})
+		return
+	}
+
 	utils.Info("Downloading file with ID %d for user %d", uint(fileID), userID)
 
 	// 获取文件信息
@@ -122,5 +164,13 @@ func (c *FileController) DownloadFile(ctx *gin.Context) {
 	ctx.Header("Content-Transfer-Encoding", "binary")
 	ctx.Header("Content-Disposition", "attachment; filename="+file.Name)
 	ctx.Header("Content-Type", "application/octet-stream")
+
+	// 使用storageService验证文件路径
+	filePath := c.storageService.GetFilePath(file.UserID, file.Name)
+	if filePath != file.Path {
+		utils.Warn("File path mismatch. Expected: %s, Actual: %s", filePath, file.Path)
+	}
+
+	// 提供文件下载
 	ctx.File(file.Path)
 }

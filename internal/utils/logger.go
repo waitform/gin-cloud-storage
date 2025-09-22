@@ -2,130 +2,142 @@ package utils
 
 import (
 	"fmt"
+	"io"
+	"log"
 	"os"
 	"path/filepath"
+	"runtime"
 	"time"
-
-	"go.uber.org/zap"
-	"go.uber.org/zap/zapcore"
-	"gopkg.in/natefinch/lumberjack.v2"
 
 	"gin-cloud-storage/configs"
 )
 
-var (
-	logger *zap.Logger
-	sugar  *zap.SugaredLogger
+type LogLevel int
+
+const (
+	DEBUG LogLevel = iota
+	INFO
+	WARN
+	ERROR
 )
 
-// InitLogger 初始化Zap日志记录器
-func InitLogger() error {
-	// 获取配置
-	cfg := configs.GetConfig()
-	
-	// 确保日志目录存在
-	logDir := cfg.Log.Path
-	if err := os.MkdirAll(logDir, 0755); err != nil {
-		return err
+var (
+	logger      *log.Logger
+	logFile     *os.File
+	logLevel    LogLevel
+	logFilePath string
+)
+
+func (l LogLevel) String() string {
+	switch l {
+	case DEBUG:
+		return "DEBUG"
+	case INFO:
+		return "INFO"
+	case WARN:
+		return "WARN"
+	case ERROR:
+		return "ERROR"
+	default:
+		return "UNKNOWN"
 	}
-
-	// 创建带日期的文件名
-	currentDate := time.Now().Format("2006-01-02")
-	logFile := filepath.Join(logDir, fmt.Sprintf("app-%s.log", currentDate))
-	
-	// 配置日志轮转
-	lumberjackLogger := &lumberjack.Logger{
-		Filename:   logFile,
-		MaxSize:    10, // 每个日志文件最大10MB
-		MaxAge:     7,  // 保留7天
-		MaxBackups: 3,  // 最多保留3个备份
-		LocalTime:  true,
-		Compress:   true, // 压缩旧日志
-	}
-
-	// 创建编码器配置
-	encoderConfig := zapcore.EncoderConfig{
-		TimeKey:        "time",
-		LevelKey:       "level",
-		NameKey:        "logger",
-		CallerKey:      "caller",
-		MessageKey:     "msg",
-		StacktraceKey:  "stacktrace",
-		LineEnding:     zapcore.DefaultLineEnding,
-		EncodeLevel:    zapcore.LowercaseLevelEncoder,
-		EncodeTime:     zapcore.ISO8601TimeEncoder,
-		EncodeDuration: zapcore.SecondsDurationEncoder,
-		EncodeCaller:   zapcore.ShortCallerEncoder,
-	}
-
-	// 创建不同输出的core
-	consoleEncoder := zapcore.NewConsoleEncoder(encoderConfig)
-	fileEncoder := zapcore.NewJSONEncoder(encoderConfig)
-
-	// 设置日志级别
-	logLevel := parseLogLevel(cfg.Log.Level)
-
-	// 创建core
-	consoleCore := zapcore.NewCore(consoleEncoder, zapcore.AddSync(os.Stdout), logLevel)
-	fileCore := zapcore.NewCore(fileEncoder, zapcore.AddSync(lumberjackLogger), logLevel)
-
-	// 创建tee core
-	core := zapcore.NewTee(consoleCore, fileCore)
-
-	// 创建logger
-	logger = zap.New(core, zap.AddCaller(), zap.AddStacktrace(zap.ErrorLevel))
-	sugar = logger.Sugar()
-
-	return nil
 }
 
-// parseLogLevel 解析日志级别字符串
-func parseLogLevel(level string) zapcore.Level {
-	switch level {
-	case "DEBUG":
-		return zap.DebugLevel
-	case "INFO":
-		return zap.InfoLevel
-	case "WARN":
-		return zap.WarnLevel
-	case "ERROR":
-		return zap.ErrorLevel
-	default:
-		return zap.InfoLevel
+// InitLogger 初始化日志记录器
+func InitLogger() error {
+	config := configs.GetConfig()
+	logLevel = getLogLevelFromString(config.Log.Level)
+	
+	// 创建日志目录
+	logDir := config.Log.Path
+	if logDir == "" {
+		logDir = "logs"
 	}
+	
+	if err := os.MkdirAll(logDir, 0755); err != nil {
+		return fmt.Errorf("failed to create log directory: %v", err)
+	}
+	
+	// 创建日志文件
+	logFileName := fmt.Sprintf("app_%s.log", time.Now().Format("2006-01-02"))
+	logFilePath = filepath.Join(logDir, logFileName)
+	
+	var err error
+	logFile, err = os.OpenFile(logFilePath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
+	if err != nil {
+		return fmt.Errorf("failed to open log file: %v", err)
+	}
+	
+	// 创建日志记录器
+	multiWriter := io.MultiWriter(os.Stdout, logFile)
+	logger = log.New(multiWriter, "", 0)
+	
+	Info("Logger initialized successfully")
+	return nil
 }
 
 // CloseLogger 关闭日志记录器
 func CloseLogger() {
-	if logger != nil {
-		logger.Sync()
+	if logFile != nil {
+		Info("Closing logger")
+		logFile.Close()
 	}
+}
+
+// getLogLevelFromString 将字符串转换为日志级别
+func getLogLevelFromString(level string) LogLevel {
+	switch level {
+	case "DEBUG":
+		return DEBUG
+	case "WARN":
+		return WARN
+	case "ERROR":
+		return ERROR
+	default:
+		return INFO
+	}
+}
+
+// logWithLevel 根据日志级别记录日志
+func logWithLevel(level LogLevel, format string, v ...interface{}) {
+	if logger == nil || level < logLevel {
+		return
+	}
+	
+	// 获取调用者信息
+	_, file, line, ok := runtime.Caller(2)
+	if !ok {
+		file = "unknown"
+		line = 0
+	} else {
+		// 简化文件路径，只保留文件名
+		file = filepath.Base(file)
+	}
+	
+	// 格式化日志消息
+	message := fmt.Sprintf(format, v...)
+	timestamp := time.Now().Format("2006-01-02 15:04:05")
+	logEntry := fmt.Sprintf("[%s] [%s] [%s:%d] %s", timestamp, level.String(), file, line, message)
+	
+	logger.Println(logEntry)
 }
 
 // Debug 记录调试日志
 func Debug(format string, v ...interface{}) {
-	if sugar != nil {
-		sugar.Debugf(format, v...)
-	}
+	logWithLevel(DEBUG, format, v...)
 }
 
 // Info 记录信息日志
 func Info(format string, v ...interface{}) {
-	if sugar != nil {
-		sugar.Infof(format, v...)
-	}
+	logWithLevel(INFO, format, v...)
 }
 
 // Warn 记录警告日志
 func Warn(format string, v ...interface{}) {
-	if sugar != nil {
-		sugar.Warnf(format, v...)
-	}
+	logWithLevel(WARN, format, v...)
 }
 
 // Error 记录错误日志
 func Error(format string, v ...interface{}) {
-	if sugar != nil {
-		sugar.Errorf(format, v...)
-	}
+	logWithLevel(ERROR, format, v...)
 }

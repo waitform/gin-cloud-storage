@@ -27,6 +27,12 @@ func SetupRoutes(
 	authGroup := r.Group("/api/v1")
 	authGroup.Use(middleware.JWTAuthMiddleware())
 	{
+		// 用户相关路由
+		userGroup := authGroup.Group("/users")
+		{
+			userGroup.GET("/info", userController.GetUserInfo)
+		}
+
 		// 文件夹相关路由
 		folderGroup := authGroup.Group("/folders")
 		{

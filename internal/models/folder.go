@@ -56,7 +56,7 @@ func GetFolderByID(db *gorm.DB, id uint) (*Folder, error) {
 // GetRootFolders 获取用户的根文件夹
 func GetRootFolders(db *gorm.DB, userID uint) ([]*Folder, error) {
 	var folders []Folder
-	err := db.Where("user_id = ? AND parent_id IS NULL", userID).Preload("Children").Find(&folders).Error
+	err := db.Where("user_id = ? AND parent_id IS NULL", userID).Preload("Children").Preload("files").Find(&folders).Error
 
 	// 转换为指针数组
 	folderPtrs := make([]*Folder, len(folders))

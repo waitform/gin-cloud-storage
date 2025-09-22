@@ -47,31 +47,31 @@ func (l LogLevel) String() string {
 func InitLogger() error {
 	config := configs.GetConfig()
 	logLevel = getLogLevelFromString(config.Log.Level)
-	
+
 	// 创建日志目录
 	logDir := config.Log.Path
 	if logDir == "" {
 		logDir = "logs"
 	}
-	
+
 	if err := os.MkdirAll(logDir, 0755); err != nil {
 		return fmt.Errorf("failed to create log directory: %v", err)
 	}
-	
+
 	// 创建日志文件
 	logFileName := fmt.Sprintf("app_%s.log", time.Now().Format("2006-01-02"))
 	logFilePath = filepath.Join(logDir, logFileName)
-	
+
 	var err error
 	logFile, err = os.OpenFile(logFilePath, os.O_CREATE|os.O_WRONLY|os.O_APPEND, 0666)
 	if err != nil {
 		return fmt.Errorf("failed to open log file: %v", err)
 	}
-	
+
 	// 创建日志记录器
 	multiWriter := io.MultiWriter(os.Stdout, logFile)
 	logger = log.New(multiWriter, "", 0)
-	
+
 	Info("Logger initialized successfully")
 	return nil
 }
@@ -103,7 +103,7 @@ func logWithLevel(level LogLevel, format string, v ...interface{}) {
 	if logger == nil || level < logLevel {
 		return
 	}
-	
+
 	// 获取调用者信息
 	_, file, line, ok := runtime.Caller(2)
 	if !ok {
@@ -113,12 +113,12 @@ func logWithLevel(level LogLevel, format string, v ...interface{}) {
 		// 简化文件路径，只保留文件名
 		file = filepath.Base(file)
 	}
-	
+
 	// 格式化日志消息
 	message := fmt.Sprintf(format, v...)
 	timestamp := time.Now().Format("2006-01-02 15:04:05")
 	logEntry := fmt.Sprintf("[%s] [%s] [%s:%d] %s", timestamp, level.String(), file, line, message)
-	
+
 	logger.Println(logEntry)
 }
 

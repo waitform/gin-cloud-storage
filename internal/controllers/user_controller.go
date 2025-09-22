@@ -108,6 +108,36 @@ func (c *UserController) Login(ctx *gin.Context) {
 	})
 }
 
+// GetUserInfo 获取用户信息
+func (c *UserController) GetUserInfo(ctx *gin.Context) {
+	utils.Debug("Handling get user info request")
+
+	// 从上下文中获取用户ID
+	userID, exists := ctx.Get("user_id")
+	if !exists {
+		utils.Warn("User ID not found in context")
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "无法获取用户信息"})
+		return
+	}
+
+	// 获取用户信息
+	user, err := c.userService.GetUserInfo(userID.(uint))
+	if err != nil {
+		utils.Error("Failed to get user info: %v", err)
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "无法获取用户信息"})
+		return
+	}
+
+	utils.Info("User info retrieved successfully for user ID: %d", userID)
+	ctx.JSON(http.StatusOK, gin.H{
+		"id":            user.ID,
+		"username":      user.Username,
+		"storage_quota": user.StorageQuota,
+		"storage_used":  user.StorageUsed,
+		"created_at":    user.CreatedAt,
+	})
+}
+
 // GetCaptcha 获取验证码
 func (c *UserController) GetCaptcha(ctx *gin.Context) {
 	utils.Debug("Handling captcha request")

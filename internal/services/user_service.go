@@ -137,6 +137,32 @@ func (s *UserService) LoginUser(username string, password string) (*models.User,
 	return user, nil
 }
 
+// GetUserInfo 获取用户信息
+// 参数:
+//
+//	userID - 用户ID
+//
+// 返回:
+//
+//	*models.User - 用户信息
+//	error - 获取过程中可能发生的错误
+func (s *UserService) GetUserInfo(userID uint) (*models.User, error) {
+	utils.Info("Retrieving user info for user ID: %d", userID)
+
+	user, err := models.GetUserByID(s.db, userID)
+	if err != nil {
+		if errors.Is(err, gorm.ErrRecordNotFound) {
+			utils.Warn("User not found for ID: %d", userID)
+		} else {
+			utils.Error("Database error when retrieving user %d: %v", userID, err)
+		}
+		return nil, err
+	}
+
+	utils.Info("User info retrieved successfully for user ID: %d", userID)
+	return user, nil
+}
+
 // HashPassword 对密码进行哈希处理
 // 参数: password - 明文密码
 // 返回:

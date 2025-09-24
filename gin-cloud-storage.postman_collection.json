@@ -69,7 +69,7 @@
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\",\n  \"captcha_id\": \"{{captcha_id}}\",\n  \"captcha\": \"{{captcha_code}}\"\n}"
+							"raw": "{\n  \"username\": \"testuser\",\n  \"password\": \"password123\"\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/v1/users/login",
@@ -118,7 +118,7 @@
 					"response": []
 				},
 				{
-					"name": "Get Folder by ID",
+					"name": "Get Folder",
 					"request": {
 						"method": "GET",
 						"header": [
@@ -155,19 +155,19 @@
 						"method": "POST",
 						"header": [
 							{
-								"key": "Content-Type",
-								"value": "application/json",
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
 								"type": "text"
 							},
 							{
-								"key": "Authorization",
-								"value": "Bearer {{token}}",
+								"key": "Content-Type",
+								"value": "application/json",
 								"type": "text"
 							}
 						],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n  \"name\": \"Test Folder\",\n  \"parent_id\": 0\n}"
+							"raw": "{\n  \"name\": \"New Folder\",\n  \"parent_id\": 0\n}"
 						},
 						"url": {
 							"raw": "{{base_url}}/api/v1/folders/",
@@ -262,6 +262,306 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Delete File",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/files/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"files",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Shares",
+			"item": [
+				{
+					"name": "Create Share",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							},
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"file_id\": 1,\n  \"password\": \"optional_password\",\n  \"expire_at\": \"2025-12-31T23:59:59Z\",\n  \"max_visits\": 10\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/shares/",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"shares",
+								""
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Share By ID",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/shares/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"shares",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get My Shares",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/shares/my",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"shares",
+								"my"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Share",
+					"request": {
+						"method": "DELETE",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/shares/:id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"shares",
+								":id"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Cancel Share",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Authorization",
+								"value": "Bearer {{token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/shares/:id/cancel",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"shares",
+								":id",
+								"cancel"
+							],
+							"variable": [
+								{
+									"key": "id",
+									"value": "1"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Share By Token",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Share-Token",
+								"value": "{{share_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/shares/token/:token",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"shares",
+								"token",
+								":token"
+							],
+							"variable": [
+								{
+									"key": "token",
+									"value": "share_token_here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Validate Share Password",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"password\": \"share_password\"\n}"
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/shares/token/:token/verify",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"shares",
+								"token",
+								":token",
+								"verify"
+							],
+							"variable": [
+								{
+									"key": "token",
+									"value": "share_token_here"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Download Shared File",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "Share-Token",
+								"value": "{{share_token}}",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "{{base_url}}/api/v1/shares/token/:token/download",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"shares",
+								"token",
+								":token",
+								"download"
+							],
+							"variable": [
+								{
+									"key": "token",
+									"value": "share_token_here"
+								}
+							]
+						}
+					},
+					"response": []
 				}
 			]
 		}
@@ -301,6 +601,10 @@
 		},
 		{
 			"key": "captcha_code",
+			"value": ""
+		},
+		{
+			"key": "share_token",
 			"value": ""
 		}
 	]

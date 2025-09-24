@@ -21,10 +21,12 @@ var (
 	folderService    *services.FolderService
 	fileService      *services.FileService
 	userService      *services.UserService
+	shareService     *services.ShareService
 	storageService   *services.StorageService
 	folderController *controllers.FolderController
 	fileController   *controllers.FileController
 	userController   *controllers.UserController
+	shareController  *controllers.ShareController
 	redisClient      *utils.RedisClient // Redis客户端实例
 	captchaStore     *utils.RedisStore  // 验证码存储实例
 	captcha          *utils.Captcha     // 验证码实例
@@ -105,6 +107,9 @@ func initServices() {
 
 	// 初始化用户服务
 	userService = services.NewUserService(db.DB, storageService)
+
+	// 初始化分享服务
+	shareService = services.NewShareService(db.DB)
 }
 
 // initCaptcha 初始化验证码
@@ -126,6 +131,7 @@ func initControllers() {
 	storageService = services.NewStorageService()
 	fileController = controllers.NewFileController(fileService, folderService, storageService)
 	userController = controllers.NewUserController(userService, captcha)
+	shareController = controllers.NewShareController(db.DB, shareService, fileService, redisClient)
 }
 
 // initTestData 初始化测试数据
@@ -146,7 +152,7 @@ func setupAndRunServer() {
 	r.Use(gin.Recovery())
 
 	// 设置路由
-	routes.SetupRoutes(r, folderController, fileController, userController)
+	routes.SetupRoutes(r, folderController, fileController, userController, shareController)
 
 	// 启动服务器
 	addr := fmt.Sprintf(":%s", config.Server.Port)

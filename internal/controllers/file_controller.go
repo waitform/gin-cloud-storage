@@ -1,6 +1,7 @@
 package controllers
 
 import (
+	"io"
 	"net/http"
 	"strconv"
 
@@ -150,27 +151,64 @@ func (c *FileController) DownloadFile(ctx *gin.Context) {
 
 	utils.Info("Downloading file with ID %d for user %d", uint(fileID), userID)
 
-	// 获取文件信息
-	file, err := c.fileService.GetFileByID(uint(fileID), userID)
+	// 通过服务层获取文件流
+	fileStream, fileName, err := c.fileService.DownloadFile(uint(fileID), userID)
 	if err != nil {
-		utils.Error("File not found with ID %d for user %d: %v", uint(fileID), userID, err)
+		utils.Error("Failed to download file with ID %d for user %d: %v", uint(fileID), userID, err)
+		ctx.JSON(http.StatusNotFound, gin.H{"error": "File not found"})
+		return
+	}
+	defer fileStream.Close()
+
+	// 提供文件下载
+	utils.Info("Providing file download for '%s'", fileName)
+	ctx.Header("Content-Description", "File Transfer")
+	ctx.Header("Content-Transfer-Encoding", "binary")
+	ctx.Header("Content-Disposition", "attachment; filename="+fileName)
+	ctx.Header("Content-Type", "application/octet-stream")
+
+	// 将文件流写入响应
+	_, err = io.Copy(ctx.Writer, fileStream)
+	if err != nil {
+		utils.Error("Failed to write file to response: %v", err)
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to serve file"})
+		return
+	}
+}
+
+func (c *FileController) DeleteFile(ctx *gin.Context) {
+	// 从JWT token中获取用户ID
+	userIDValue, exists := ctx.Get("user_id")
+	if !exists {
+		utils.Error("User ID not found in context")
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "用户未认证"})
+		return
+	}
+
+	userID, ok := userIDValue.(uint)
+	if !ok {
+		utils.Error("Failed to convert user ID to uint")
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "用户ID类型错误"})
+		return
+	}
+
+	// 获取文件ID参数
+	fileIDStr := ctx.Param("id")
+	fileID, err := strconv.ParseUint(fileIDStr, 10, 32)
+	if err != nil {
+		utils.Warn("Invalid file ID provided: %s", fileIDStr)
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": "Invalid file ID"})
+		return
+	}
+
+	// 调用服务层删除文件
+	err = c.fileService.DeleteFile(uint(fileID), userID)
+	if err != nil {
+		utils.Error("Failed to delete file with ID %d for user %d: %v", uint(fileID), userID, err)
 		ctx.JSON(http.StatusNotFound, gin.H{"error": "File not found"})
 		return
 	}
 
-	// 提供文件下载
-	utils.Info("Providing file download for '%s'", file.Name)
-	ctx.Header("Content-Description", "File Transfer")
-	ctx.Header("Content-Transfer-Encoding", "binary")
-	ctx.Header("Content-Disposition", "attachment; filename="+file.Name)
-	ctx.Header("Content-Type", "application/octet-stream")
-
-	// 使用storageService验证文件路径
-	filePath := c.storageService.GetFilePath(file.UserID, file.Name)
-	if filePath != file.Path {
-		utils.Warn("File path mismatch. Expected: %s, Actual: %s", filePath, file.Path)
-	}
-
-	// 提供文件下载
-	ctx.File(file.Path)
+	utils.Info("File deleted successfully, ID: %d, User ID: %d", uint(fileID), userID)
+	ctx.JSON(http.StatusOK, gin.H{"message": "File deleted successfully"})
 }

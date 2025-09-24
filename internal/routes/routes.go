@@ -14,6 +14,7 @@ func SetupRoutes(
 	folderController *controllers.FolderController,
 	fileController *controllers.FileController,
 	userController *controllers.UserController,
+	shareController *controllers.ShareController,
 ) {
 	// 用户相关路由（无需认证）
 	userGroup := r.Group("/api/v1/users")
@@ -46,7 +47,34 @@ func SetupRoutes(
 		{
 			fileGroup.POST("/upload", fileController.UploadFiles)
 			fileGroup.GET("/:id/download", fileController.DownloadFile)
+			fileGroup.DELETE("/:id", fileController.DeleteFile)
 		}
 
+		// 分享相关路由
+		shareGroup := authGroup.Group("/shares")
+		{
+			shareGroup.POST("/", shareController.CreateShare)
+			shareGroup.GET("/:id", shareController.GetShareByID)
+			shareGroup.GET("/my", shareController.GetMyShares)
+			shareGroup.DELETE("/:id", shareController.DeleteShare)
+			shareGroup.POST("/:id/cancel", shareController.CancelShare)
+		}
+	}
+
+	// 公开的分享路由（无需认证）
+	sharePublicGroup := r.Group("/api/v1/shares")
+	{
+		// 注意：获取分享信息现在也需要密码
+
+		sharePublicGroup.POST("/token/:token/verify", shareController.ValidateSharePassword)
+
+		// 使用中间件保护的下载路由
+		shareAuthloadGroup := sharePublicGroup.Group("/token/:token")
+		shareAuthMiddleware := middleware.NewShareAuthMiddleware(shareController.ShareService)
+		shareAuthloadGroup.Use(shareAuthMiddleware.ValidateShareToken())
+		{
+			shareAuthloadGroup.GET("", shareController.GetShareByToken)
+			shareAuthloadGroup.GET("/download", shareController.DownloadSharedFile)
+		}
 	}
 }

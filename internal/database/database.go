@@ -50,7 +50,7 @@ func NewDatabase(config *configs.Config) (*Database, error) {
 
 	// 自动迁移数据库结构
 	utils.Debug("Running auto migration for database")
-	if err := db.AutoMigrate(&models.User{}, &models.Folder{}, &models.File{}); err != nil {
+	if err := db.AutoMigrate(&models.User{}, &models.Folder{}, &models.File{}, &models.Share{}); err != nil {
 		utils.Error("Failed to auto migrate database: %v", err)
 		return nil, err
 	}

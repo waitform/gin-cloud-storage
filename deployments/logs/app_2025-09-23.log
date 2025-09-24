@@ -1,0 +1,64 @@
+[2025-09-23 13:14:44] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-23 13:14:44] [INFO] [main.go:58] Application starting...
+[2025-09-23 13:14:44] [INFO] [main.go:83] Redis initialized successfully at redis:6379
+[2025-09-23 13:14:44] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-23 13:14:44] [INFO] [database.go:49] Database connection established successfully
+[2025-09-23 13:14:44] [INFO] [database.go:57] Database auto migration completed
+[2025-09-23 13:14:44] [INFO] [main.go:94] Database initialized successfully
+[2025-09-23 13:14:44] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-23 13:14:44] [INFO] [main.go:116] Captcha initialized with Redis store
+[2025-09-23 13:14:44] [INFO] [database.go:121] Test user created successfully
+[2025-09-23 13:14:44] [INFO] [main.go:134] Test data setup completed
+[2025-09-23 13:14:44] [INFO] [main.go:153] Server starting on port 8080
+[2025-09-23 13:15:30] [INFO] [file_controller.go:152] Downloading file with ID 1 for user 2
+[2025-09-23 13:15:30] [ERROR] [file_service.go:119] Failed to get file by ID 1 for user 2: record not found
+[2025-09-23 13:15:30] [ERROR] [file_controller.go:157] Failed to download file with ID 1 for user 2: record not found
+[2025-09-23 13:15:42] [INFO] [file_controller.go:152] Downloading file with ID 3 for user 2
+[2025-09-23 13:15:42] [ERROR] [file_service.go:119] Failed to get file by ID 3 for user 2: record not found
+[2025-09-23 13:15:42] [ERROR] [file_controller.go:157] Failed to download file with ID 3 for user 2: record not found
+[2025-09-23 13:15:48] [INFO] [folder_controller.go:42] Getting root folders for user 2
+[2025-09-23 13:15:48] [INFO] [folder_service.go:29] Retrieved 0 root folders for user 2
+[2025-09-23 13:15:48] [INFO] [folder_controller.go:51] Returning 0 root folders for user 2
+[2025-09-23 13:16:11] [INFO] [folder_controller.go:131] Creating folder 'Second Folder' under parent 1 for user 2
+[2025-09-23 13:16:11] [ERROR] [folder_controller.go:135] Failed to create folder 'Second Folder' under parent 1 for user 2: 父目录不属于当前用户
+[2025-09-23 13:16:25] [INFO] [folder_controller.go:42] Getting root folders for user 2
+[2025-09-23 13:16:25] [INFO] [folder_service.go:29] Retrieved 0 root folders for user 2
+[2025-09-23 13:16:25] [INFO] [folder_controller.go:51] Returning 0 root folders for user 2
+[2025-09-23 13:16:36] [INFO] [folder_controller.go:81] Getting folder with ID 2
+[2025-09-23 13:16:36] [ERROR] [folder_service.go:39] Failed to get folder by ID 2: record not found
+[2025-09-23 13:16:36] [ERROR] [folder_controller.go:85] Failed to get folder with ID 2: record not found
+[2025-09-23 13:16:52] [WARN] [folder_controller.go:111] Invalid request data for create folder: invalid character '}' looking for beginning of value
+[2025-09-23 13:17:03] [WARN] [folder_controller.go:111] Invalid request data for create folder: invalid character '}' looking for beginning of object key string
+[2025-09-23 13:17:08] [INFO] [folder_controller.go:131] Creating folder 'root' under parent 0 for user 2
+[2025-09-23 13:17:08] [ERROR] [folder_controller.go:135] Failed to create folder 'root' under parent 0 for user 2: record not found
+[2025-09-23 13:17:27] [INFO] [user_service.go:150] Retrieving user info for user ID: 2
+[2025-09-23 13:17:27] [WARN] [user_service.go:155] User not found for ID: 2
+[2025-09-23 13:17:27] [ERROR] [user_controller.go:126] Failed to get user info: record not found
+[2025-09-23 13:17:40] [WARN] [user_controller.go:43] Captcha verification failed for user registration: haobin
+[2025-09-23 13:17:45] [INFO] [user_controller.go:153] Captcha generated successfully
+[2025-09-23 13:18:26] [INFO] [user_service.go:36] Attempting to register user: haobin
+[2025-09-23 13:18:26] [INFO] [user_service.go:85] Creating root folder for user ID: 2
+[2025-09-23 13:18:26] [INFO] [user_service.go:99] Root folder created successfully for user ID: 2, folder ID: 2
+[2025-09-23 13:18:26] [INFO] [user_service.go:79] User registered successfully: haobin
+[2025-09-23 13:18:26] [INFO] [user_controller.go:55] User registered successfully: haobin
+[2025-09-23 13:18:38] [INFO] [user_controller.go:153] Captcha generated successfully
+[2025-09-23 13:19:03] [INFO] [user_service.go:114] User login attempt: haobin
+[2025-09-23 13:19:03] [INFO] [user_service.go:136] User login successful: haobin
+[2025-09-23 13:19:03] [INFO] [user_controller.go:100] User login successful: haobin
+[2025-09-23 13:19:07] [INFO] [folder_controller.go:42] Getting root folders for user 2
+[2025-09-23 13:19:07] [INFO] [folder_service.go:29] Retrieved 1 root folders for user 2
+[2025-09-23 13:19:07] [INFO] [folder_controller.go:51] Returning 1 root folders for user 2
+[2025-09-23 13:19:30] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-23 13:19:30] [INFO] [file_controller.go:94] Uploading file '陈浩滨简历.pdf' (size: 252420) to folder 2 for user 2
+[2025-09-23 13:19:30] [INFO] [file_controller.go:108] File uploaded successfully, ID: 1, Name: 陈浩滨简历.pdf
+[2025-09-23 13:19:57] [INFO] [file_controller.go:152] Downloading file with ID 1 for user 2
+[2025-09-23 13:19:57] [INFO] [file_service.go:123] File retrieved successfully, ID: 1, Name: 陈浩滨简历.pdf
+[2025-09-23 13:19:57] [INFO] [file_controller.go:164] Providing file download for '陈浩滨简历.pdf'
+[2025-09-23 13:20:35] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-23 13:20:35] [INFO] [file_controller.go:94] Uploading file '47023104-85336080-d191-11e8-957f-b4ac3f8a24c1.png' (size: 1423121) to folder 2 for user 2
+[2025-09-23 13:20:35] [INFO] [file_controller.go:108] File uploaded successfully, ID: 2, Name: 47023104-85336080-d191-11e8-957f-b4ac3f8a24c1.png
+[2025-09-23 13:20:35] [INFO] [file_controller.go:94] Uploading file '89703294_p0_master1200.jpg' (size: 1349568) to folder 2 for user 2
+[2025-09-23 13:20:35] [INFO] [file_controller.go:108] File uploaded successfully, ID: 3, Name: 89703294_p0_master1200.jpg
+[2025-09-23 13:22:23] [INFO] [file_controller.go:152] Downloading file with ID 3 for user 2
+[2025-09-23 13:22:23] [INFO] [file_service.go:123] File retrieved successfully, ID: 3, Name: 89703294_p0_master1200.jpg
+[2025-09-23 13:22:23] [INFO] [file_controller.go:164] Providing file download for '89703294_p0_master1200.jpg'

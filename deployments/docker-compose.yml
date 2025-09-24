@@ -2,6 +2,7 @@ version: '3.8'
 
 services:
   app:
+    container_name: cloudstorage-app
     build: 
       context: ..
       dockerfile: deployments/Dockerfile
@@ -29,7 +30,7 @@ services:
     ports:
       - "3307:3306"  # 更改主机端口为3307以避免冲突
     volumes:
-      - mysql_data:/var/lib/mysql
+      -  /home/haobin/桌面/docker-mysql-data/gin-cloud-storage:/var/lib/mysql
     command: --default-authentication-plugin=mysql_native_password
     healthcheck:
       test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "clouduser", "-pcloudpassword"]
@@ -41,7 +42,7 @@ services:
     ports:
       - "6379:6379"
     volumes:
-      - redis_data:/data
+      - /home/haobin/桌面/docker-redis-data/gin-cloud-storage:/data
     command: redis-server --appendonly yes
 
 volumes:

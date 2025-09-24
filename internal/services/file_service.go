@@ -4,9 +4,7 @@ import (
 	"fmt"
 	"io"
 	"os"
-	"path/filepath"
 
-	"github.com/google/uuid"
 	"gorm.io/gorm"
 
 	"gin-cloud-storage/internal/models"
@@ -15,15 +13,30 @@ import (
 
 type FileService struct {
 	db             *gorm.DB
-	storageService *StorageService
+	storageService StorageInterface
 }
 
-func NewFileService(db *gorm.DB, storageService *StorageService) *FileService {
+// StorageInterface 存储服务接口
+type StorageInterface interface {
+	// Upload 上传文件到指定路径
+	Upload(src io.ReadCloser, filePath string) error
+
+	// DeleteFile 删除指定路径的文件
+	DeleteFile(filePath string) error
+
+	// GetFile 获取指定路径的文件
+	GetFile(filePath string) (io.ReadCloser, error)
+
+	// GenerateFilePath 为用户生成唯一的文件存储路径
+	GenerateFilePath(userID uint, filename string) string
+}
+
+// NewFileService 创建文件服务实例
+func NewFileService(db *gorm.DB, storageService StorageInterface) *FileService {
 	return &FileService{db: db, storageService: storageService}
 }
 
-// UploadFile 上传文件
-// UploadFile 保存文件并创建记录
+// UploadFile 上传文件并创建记录
 func (s *FileService) UploadFile(
 	src io.ReadCloser,
 	filename string,
@@ -41,28 +54,19 @@ func (s *FileService) UploadFile(
 		return nil, fmt.Errorf("insufficient storage space")
 	}
 
-	// 2. 生成唯一文件名
-	ext := filepath.Ext(filename)
-	uuidFilename := fmt.Sprintf("%s%s", uuid.New().String(), ext)
-
-	userDir := s.storageService.GetUserStoragePath(userID)
-
-	// 4. 拷贝文件到目标路径
-	dst := filepath.Join(userDir, uuidFilename)
-	out, err := os.Create(dst)
+	// 2. 保存文件到存储系统
+	//获取文件路径
+	filePath := s.storageService.GenerateFilePath(userID, filename)
+	//上传到对应路径
+	err = s.storageService.Upload(src, filePath)
 	if err != nil {
 		return nil, err
 	}
-	defer out.Close()
 
-	if _, err = io.Copy(out, src); err != nil {
-		return nil, err
-	}
-
-	// 5. 创建文件记录
+	// 3. 创建文件记录
 	fileModel := &models.File{
 		Name:     filename,
-		Path:     dst,
+		Path:     filePath,
 		FolderID: folderID,
 		UserID:   userID,
 		Size:     filesize,
@@ -78,10 +82,11 @@ func (s *FileService) UploadFile(
 		return nil
 	})
 	if err != nil {
-		os.Remove(dst) // 数据库失败时清理文件
+		os.Remove(filePath) // 数据库失败时清理文件
 		return nil, err
 	}
 
+	utils.Info("File uploaded successfully, ID: %d, Name: %s", fileModel.ID, fileModel.Name)
 	return fileModel, nil
 }
 
@@ -90,7 +95,7 @@ func (s *FileService) DeleteFile(fileID uint, userID uint) error {
 	utils.Debug("Starting file deletion process for file ID %d, user %d", fileID, userID)
 
 	// 获取文件信息
-	file, err := models.GetFileByIDAndUser(s.db, fileID, userID)
+	file, err := s.GetFileByID(fileID, userID)
 	if err != nil {
 		utils.Error("Failed to get file by ID %d for user %d: %v", fileID, userID, err)
 		return err
@@ -113,10 +118,10 @@ func (s *FileService) DeleteFile(fileID uint, userID uint) error {
 		}
 
 		// 删除磁盘文件
-		if err := os.Remove(file.Path); err != nil {
-			utils.Warn("Failed to delete file from disk: %s, error: %v", file.Path, err)
+		if err := s.storageService.DeleteFile(file.Path); err != nil {
+			utils.Warn("Failed to delete file from storage: %s, error: %v", file.Path, err)
 		} else {
-			utils.Info("Successfully deleted file from disk: %s", file.Path)
+			utils.Info("Successfully deleted file from storage: %s", file.Path)
 		}
 
 		utils.Info("File deletion transaction completed successfully")
@@ -139,31 +144,31 @@ func (s *FileService) GetFileByID(fileID uint, userID uint) (*models.File, error
 }
 
 // GetUserStorageInfo 获取用户存储信息
-func (s *FileService) GetUserStorageInfo(userID uint) (quota, used int64, err error) {
+func (s *FileService) GetUserStorageInfo(userID uint) (uint64, uint64, error) {
 	utils.Debug("Getting storage info for user %d", userID)
 
 	var user models.User
-	err = s.db.Select("storage_quota", "storage_used").Where("id = ?", userID).First(&user).Error
+	err := s.db.Select("storage_quota", "storage_used").Where("id = ?", userID).First(&user).Error
 	if err != nil {
 		utils.Error("Failed to get storage info for user %d: %v", userID, err)
 		return 0, 0, err
 	}
 
 	utils.Info("Storage info retrieved for user %d - Quota: %d, Used: %d", userID, user.StorageQuota, user.StorageUsed)
-	return user.StorageQuota, user.StorageUsed, nil
+	return uint64(user.StorageQuota), uint64(user.StorageUsed), nil
 }
 
 // 下载文件功能将在控制器中实现，因为需要返回文件流
 func (s *FileService) DownloadFile(fileID uint, userID uint) (io.ReadCloser, string, error) {
 	// 1. 获取文件记录
-	file, err := s.GetFileByID(userID, fileID)
+	file, err := s.GetFileByID(fileID, userID)
 	if err != nil {
 		return nil, "", err
 	}
 
 	// 2. 文件记录存在，准备打开文件
-	filepath := file.Path
-	src, err := os.Open(filepath)
+	filePath := file.Path
+	src, err := s.storageService.GetFile(filePath)
 	if err != nil {
 		return nil, "", err
 	}

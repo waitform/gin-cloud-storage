@@ -1,0 +1,115 @@
+[2025-09-24 04:33:19] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-24 04:33:19] [INFO] [main.go:58] Application starting...
+[2025-09-24 04:33:19] [INFO] [main.go:83] Redis initialized successfully at redis:6379
+[2025-09-24 04:33:19] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-24 04:33:19] [INFO] [database.go:49] Database connection established successfully
+[2025-09-24 04:33:19] [INFO] [database.go:57] Database auto migration completed
+[2025-09-24 04:33:19] [INFO] [main.go:94] Database initialized successfully
+[2025-09-24 04:33:19] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-24 04:33:19] [INFO] [main.go:116] Captcha initialized with Redis store
+[2025-09-24 04:33:19] [INFO] [database.go:123] Test user already exists
+[2025-09-24 04:33:19] [INFO] [main.go:134] Test data setup completed
+[2025-09-24 04:33:19] [INFO] [main.go:153] Server starting on port 8080
+[2025-09-24 04:33:57] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-24 04:33:57] [INFO] [file_controller.go:94] Uploading file 'a2.jpg' (size: 687385) to folder 2 for user 2
+[2025-09-24 04:33:57] [INFO] [file_service.go:89] File uploaded successfully, ID: 4, Name: a2.jpg
+[2025-09-24 04:33:57] [INFO] [file_controller.go:108] File uploaded successfully, ID: 4, Name: a2.jpg
+[2025-09-24 04:34:39] [INFO] [folder_controller.go:42] Getting root folders for user 2
+[2025-09-24 04:34:39] [INFO] [folder_service.go:29] Retrieved 1 root folders for user 2
+[2025-09-24 04:34:39] [INFO] [folder_controller.go:51] Returning 1 root folders for user 2
+[2025-09-24 04:35:19] [INFO] [folder_controller.go:81] Getting folder with ID 2
+[2025-09-24 04:35:19] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-24 04:35:19] [INFO] [folder_controller.go:97] Returning folder details, ID: 2, Name: Root
+[2025-09-24 04:35:50] [WARN] [folder_controller.go:111] Invalid request data for create folder: json: cannot unmarshal string into Go struct field .parent_id of type uint
+[2025-09-24 04:36:14] [INFO] [folder_controller.go:131] Creating folder 'pictrue' under parent 2 for user 2
+[2025-09-24 04:36:14] [INFO] [folder_service.go:86] Folder created successfully, ID: 3, Name: pictrue
+[2025-09-24 04:36:14] [INFO] [folder_controller.go:140] Folder created successfully, ID: 3, Name: pictrue
+[2025-09-24 09:27:01] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-24 09:27:01] [INFO] [main.go:60] Application starting...
+[2025-09-24 09:27:01] [INFO] [main.go:85] Redis initialized successfully at redis:6379
+[2025-09-24 09:27:01] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-24 09:27:01] [INFO] [database.go:49] Database connection established successfully
+[2025-09-24 09:27:01] [INFO] [database.go:57] Database auto migration completed
+[2025-09-24 09:27:01] [INFO] [main.go:96] Database initialized successfully
+[2025-09-24 09:27:01] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-24 09:27:01] [INFO] [main.go:121] Captcha initialized with Redis store
+[2025-09-24 09:27:01] [INFO] [database.go:123] Test user already exists
+[2025-09-24 09:27:01] [INFO] [main.go:140] Test data setup completed
+[2025-09-24 09:27:01] [INFO] [main.go:159] Server starting on port 8080
+[2025-09-24 09:27:49] [ERROR] [share_service.go:127] Failed to get shares for user 2: Error 1146 (42S02): Table 'cloudstorage.shares' doesn't exist
+[2025-09-24 09:27:49] [ERROR] [share_controller.go:151] Failed to get shares for user 2: failed to get shares: Error 1146 (42S02): Table 'cloudstorage.shares' doesn't exist
+[2025-09-24 09:30:31] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-24 09:30:31] [INFO] [main.go:60] Application starting...
+[2025-09-24 09:30:31] [INFO] [main.go:85] Redis initialized successfully at redis:6379
+[2025-09-24 09:30:31] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-24 09:30:31] [INFO] [database.go:49] Database connection established successfully
+[2025-09-24 09:30:31] [INFO] [database.go:57] Database auto migration completed
+[2025-09-24 09:30:31] [INFO] [main.go:96] Database initialized successfully
+[2025-09-24 09:30:31] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-24 09:30:31] [INFO] [main.go:121] Captcha initialized with Redis store
+[2025-09-24 09:30:31] [INFO] [database.go:123] Test user already exists
+[2025-09-24 09:30:31] [INFO] [main.go:140] Test data setup completed
+[2025-09-24 09:30:31] [INFO] [main.go:159] Server starting on port 8080
+[2025-09-24 09:31:02] [INFO] [share_service.go:131] Retrieved 0 shares for user 2
+[2025-09-24 09:31:02] [INFO] [share_controller.go:156] Retrieved 0 shares for user: 2
+[2025-09-24 09:32:11] [INFO] [share_service.go:76] Share created successfully with token 8e04b764-11ca-4248-9773-dde7da1823e8 for file 1
+[2025-09-24 09:32:11] [INFO] [share_controller.go:77] Share created successfully with token: 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:41:08] [WARN] [share_auth.go:42] Share token is required for token: 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:43:45] [WARN] [share_auth.go:42] Share token is required for token: 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:51:09] [INFO] [share_service.go:103] Share retrieved successfully with token 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:51:09] [WARN] [share_service.go:202] Password validation failed for share with ID: 1
+[2025-09-24 09:51:09] [WARN] [share_controller.go:221] Password validation failed for share with token: 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:51:17] [INFO] [share_service.go:103] Share retrieved successfully with token 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:51:17] [INFO] [share_service.go:200] Password validation successful for share with ID: 1
+[2025-09-24 09:51:17] [INFO] [share_controller.go:235] Password validation successful for share with token: 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:54:06] [INFO] [share_service.go:103] Share retrieved successfully with token 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:54:06] [INFO] [share_controller.go:183] Share retrieved successfully with token: 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 09:58:45] [INFO] [share_service.go:131] Retrieved 1 shares for user 2
+[2025-09-24 09:58:45] [INFO] [share_controller.go:156] Retrieved 1 shares for user: 2
+[2025-09-24 10:16:01] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-24 10:16:01] [INFO] [main.go:60] Application starting...
+[2025-09-24 10:16:01] [INFO] [main.go:85] Redis initialized successfully at redis:6379
+[2025-09-24 10:16:01] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-24 10:16:01] [INFO] [database.go:49] Database connection established successfully
+[2025-09-24 10:16:01] [INFO] [database.go:57] Database auto migration completed
+[2025-09-24 10:16:01] [INFO] [main.go:96] Database initialized successfully
+[2025-09-24 10:16:01] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-24 10:16:01] [INFO] [main.go:121] Captcha initialized with Redis store
+[2025-09-24 10:16:01] [INFO] [database.go:123] Test user already exists
+[2025-09-24 10:16:01] [INFO] [main.go:140] Test data setup completed
+[2025-09-24 10:16:01] [INFO] [main.go:159] Server starting on port 8080
+[2025-09-24 10:16:27] [WARN] [share_controller.go:57] Invalid request parameters: parsing time "2025-9-29T23:59:59Z" as "2006-01-02T15:04:05Z07:00": cannot parse "9-29T23:59:59Z" as "01"
+[2025-09-24 10:17:02] [INFO] [share_service.go:76] Share created successfully with token 31f6a982-1119-4a3c-9563-c35a18c9efad for file 1
+[2025-09-24 10:17:02] [INFO] [share_controller.go:77] Share created successfully with token: 31f6a982-1119-4a3c-9563-c35a18c9efad
+[2025-09-24 10:49:40] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-24 10:49:40] [INFO] [main.go:60] Application starting...
+[2025-09-24 10:49:40] [INFO] [main.go:85] Redis initialized successfully at redis:6379
+[2025-09-24 10:49:40] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-24 10:49:40] [INFO] [database.go:49] Database connection established successfully
+[2025-09-24 10:49:40] [INFO] [database.go:57] Database auto migration completed
+[2025-09-24 10:49:40] [INFO] [main.go:96] Database initialized successfully
+[2025-09-24 10:49:40] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-24 10:49:40] [INFO] [main.go:121] Captcha initialized with Redis store
+[2025-09-24 10:49:40] [INFO] [database.go:123] Test user already exists
+[2025-09-24 10:49:40] [INFO] [main.go:140] Test data setup completed
+[2025-09-24 10:49:40] [INFO] [main.go:159] Server starting on port 8080
+[2025-09-24 10:49:43] [INFO] [share_service.go:79] Share created successfully with token 3eedb3cd-0aa4-49cb-98eb-ed05b1d93b6e for file 1
+[2025-09-24 10:49:43] [INFO] [share_controller.go:129] Share created successfully with token: 3eedb3cd-0aa4-49cb-98eb-ed05b1d93b6e
+[2025-09-24 10:50:11] [INFO] [share_service.go:134] Retrieved 3 shares for user 2
+[2025-09-24 10:50:11] [INFO] [share_controller.go:216] Retrieved 3 shares for user: 2
+[2025-09-24 10:50:40] [INFO] [share_service.go:106] Share retrieved successfully with token 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 10:50:40] [INFO] [share_controller.go:246] Share retrieved successfully with token: 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 10:54:53] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiI4ZTA0Yjc2NC0xMWNhLTQyNDgtOTc3My1kZGU3ZGExODIzZTgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODcxMTA3NywibmJmIjoxNzU4NzA3NDc3LCJpYXQiOjE3NTg3MDc0Nzd9.c9R25lt4Sn4w06mGo6Q-XlkaCvFNgeEwqIxz3nind4k, error: token has invalid claims: token is expired
+[2025-09-24 10:55:16] [WARN] [share_auth.go:29] Token parameter is required
+[2025-09-24 10:57:25] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiI4ZTA0Yjc2NC0xMWNhLTQyNDgtOTc3My1kZGU3ZGExODIzZTgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODcxMTA3NywibmJmIjoxNzU4NzA3NDc3LCJpYXQiOjE3NTg3MDc0Nzd9.c9R25lt4Sn4w06mGo6Q-XlkaCvFNgeEwqIxz3nind4k, error: token has invalid claims: token is expired
+[2025-09-24 10:57:49] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiI4ZTA0Yjc2NC0xMWNhLTQyNDgtOTc3My1kZGU3ZGExODIzZTgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODcxMTA3NywibmJmIjoxNzU4NzA3NDc3LCJpYXQiOjE3NTg3MDc0Nzd9.c9R25lt4Sn4w06mGo6Q-XlkaCvFNgeEwqIxz3nind4k, error: token has invalid claims: token is expired
+[2025-09-24 10:58:22] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiI4ZTA0Yjc2NC0xMWNhLTQyNDgtOTc3My1kZGU3ZGExODIzZTgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODcxMTA3NywibmJmIjoxNzU4NzA3NDc3LCJpYXQiOjE3NTg3MDc0Nzd9.c9R25lt4Sn4w06mGo6Q-XlkaCvFNgeEwqIxz3nind4k, error: token has invalid claims: token is expired
+[2025-09-24 10:58:53] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiI4ZTA0Yjc2NC0xMWNhLTQyNDgtOTc3My1kZGU3ZGExODIzZTgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODcxMTA3NywibmJmIjoxNzU4NzA3NDc3LCJpYXQiOjE3NTg3MDc0Nzd9.c9R25lt4Sn4w06mGo6Q-XlkaCvFNgeEwqIxz3nind4k, error: token has invalid claims: token is expired
+[2025-09-24 10:59:48] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiI4ZTA0Yjc2NC0xMWNhLTQyNDgtOTc3My1kZGU3ZGExODIzZTgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODcxMTA3NywibmJmIjoxNzU4NzA3NDc3LCJpYXQiOjE3NTg3MDc0Nzd9.c9R25lt4Sn4w06mGo6Q-XlkaCvFNgeEwqIxz3nind4k, error: token has invalid claims: token is expired
+[2025-09-24 11:01:43] [INFO] [share_service.go:106] Share retrieved successfully with token 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 11:01:43] [INFO] [share_service.go:193] Password validation successful for share with ID: 1
+[2025-09-24 11:01:43] [INFO] [share_controller.go:298] Password validation successful for share with token: 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 11:01:53] [INFO] [share_service.go:106] Share retrieved successfully with token 8e04b764-11ca-4248-9773-dde7da1823e8
+[2025-09-24 11:01:53] [INFO] [share_service.go:175] Visit count incremented for share with ID: 1, new count: 1
+[2025-09-24 11:01:53] [INFO] [file_service.go:142] File retrieved successfully, ID: 1, Name: 陈浩滨简历.pdf
+[2025-09-24 11:01:53] [INFO] [share_controller.go:348] Providing shared file download for '陈浩滨简历.pdf'

@@ -48,3 +48,14 @@ func HasEnoughStorage(db *gorm.DB, userID uint, fileSize int64) (bool, error) {
 
 	return (user.StorageUsed + fileSize) <= user.StorageQuota, nil
 }
+
+// GetUserStorageInfo 获取用户存储信息 (配额和已使用量)
+func GetUserStorageInfo(db *gorm.DB, userID uint) (int64, int64, error) {
+	var user User
+	err := db.Select("storage_quota", "storage_used").Where("id = ?", userID).First(&user).Error
+	if err != nil {
+		return 0, 0, err
+	}
+	
+	return user.StorageQuota, user.StorageUsed, nil
+}

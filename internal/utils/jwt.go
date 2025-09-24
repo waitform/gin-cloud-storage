@@ -112,3 +112,46 @@ func GetUsernameFromToken(tokenString string) (string, error) {
 	}
 	return claims.Username, nil
 }
+
+// ShareClaims 定义分享JWT声明结构
+type ShareClaims struct {
+	ShareID   uint   `json:"share_id"`
+	Token     string `json:"token"`
+	jwt.RegisteredClaims
+}
+
+// GenerateShareToken 生成分享JWT token
+func GenerateShareToken(shareID uint, token string, duration time.Duration) (string, error) {
+	expirationTime := time.Now().Add(duration)
+
+	claims := &ShareClaims{
+		ShareID: shareID,
+		Token:   token,
+		RegisteredClaims: jwt.RegisteredClaims{
+			ExpiresAt: jwt.NewNumericDate(expirationTime),
+			IssuedAt:  jwt.NewNumericDate(time.Now()),
+			NotBefore: jwt.NewNumericDate(time.Now()),
+			Issuer:    "gin-cloud-storage-share",
+		},
+	}
+
+	jwtToken := jwt.NewWithClaims(jwt.SigningMethodHS256, claims)
+	return jwtToken.SignedString(jwtSecret)
+}
+
+// ParseShareToken 解析并验证分享JWT token
+func ParseShareToken(tokenString string) (*ShareClaims, error) {
+	token, err := jwt.ParseWithClaims(tokenString, &ShareClaims{}, func(token *jwt.Token) (interface{}, error) {
+		return jwtSecret, nil
+	})
+
+	if err != nil {
+		return nil, err
+	}
+
+	if claims, ok := token.Claims.(*ShareClaims); ok && token.Valid {
+		return claims, nil
+	}
+
+	return nil, errors.New("invalid share token")
+}

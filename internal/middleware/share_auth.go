@@ -41,7 +41,7 @@ func (m *ShareAuthMiddleware) ValidateShareToken() gin.HandlerFunc {
 		if shareToken == "" {
 			utils.Warn("Share token is required for token: %s", token)
 			// 重定向到验证界面
-			ctx.Redirect(http.StatusFound, "/api/v1/shares/token/"+token+"/verify")
+			ctx.JSON(http.StatusUnauthorized, gin.H{"error": "share_token验证失败"})
 			ctx.Abort()
 			return
 		}
@@ -51,7 +51,7 @@ func (m *ShareAuthMiddleware) ValidateShareToken() gin.HandlerFunc {
 		if err != nil {
 			utils.Warn("Invalid or expired share token: %s, error: %v", shareToken, err)
 			// 重定向到验证界面
-			ctx.Redirect(http.StatusFound, "/api/v1/shares/token/"+token+"/verify")
+			ctx.JSON(http.StatusUnauthorized, gin.H{"error": "share_token验证失败"})
 			ctx.Abort()
 			return
 		}
@@ -60,7 +60,7 @@ func (m *ShareAuthMiddleware) ValidateShareToken() gin.HandlerFunc {
 		if claims.Token != token {
 			utils.Warn("Share token mismatch: %s", shareToken)
 			// 重定向到验证界面
-			ctx.Redirect(http.StatusFound, "/api/v1/shares/token/"+token+"/verify")
+			ctx.JSON(http.StatusUnauthorized, gin.H{"error": "share_token验证失败"})
 			ctx.Abort()
 			return
 		}
@@ -78,7 +78,7 @@ func (m *ShareAuthMiddleware) ValidateShareToken() gin.HandlerFunc {
 		if claims.ShareID != share.ID {
 			utils.Warn("Share ID mismatch in share token: %s", shareToken)
 			// 重定向到验证界面
-			ctx.Redirect(http.StatusFound, "/api/v1/shares/token/"+token+"/verify")
+			ctx.JSON(http.StatusUnauthorized, gin.H{"error": "share_token验证失败"})
 			ctx.Abort()
 			return
 		}

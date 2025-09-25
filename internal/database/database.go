@@ -47,6 +47,8 @@ func NewDatabase(config *configs.Config) (*Database, error) {
 	}
 
 	utils.Info("Database connection established successfully")
+	// 删除 Share 表
+	db.Migrator().DropTable(&models.Share{})
 
 	// 自动迁移数据库结构
 	utils.Debug("Running auto migration for database")

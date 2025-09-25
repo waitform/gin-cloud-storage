@@ -76,3 +76,27 @@
 [2025-09-25 08:40:22] [WARN] [share_auth.go:61] Share token mismatch: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiJmNWFhMmY3Zi1kNDdmLTQwY2EtYmZmOC0yMjY0N2ZhMzNjODgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODc5MzIwOCwibmJmIjoxNzU4Nzg5NjA4LCJpYXQiOjE3NTg3ODk2MDh9.FydHBhHiRIkdkNg7ZeEOf625ryE75fAtOG7AXXqR9hI
 [2025-09-25 08:40:40] [INFO] [share_service.go:106] Share retrieved successfully with token f5aa2f7f-d47f-40ca-bff8-22647fa33c88
 [2025-09-25 08:40:40] [INFO] [share_controller.go:246] Share retrieved successfully with token: f5aa2f7f-d47f-40ca-bff8-22647fa33c88
+[2025-09-25 10:00:48] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-25 10:00:48] [INFO] [main.go:60] Application starting...
+[2025-09-25 10:00:48] [INFO] [main.go:85] Redis initialized successfully at redis:6379
+[2025-09-25 10:00:48] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-25 10:00:48] [INFO] [database.go:49] Database connection established successfully
+[2025-09-25 10:00:48] [INFO] [database.go:59] Database auto migration completed
+[2025-09-25 10:00:48] [INFO] [main.go:96] Database initialized successfully
+[2025-09-25 10:00:48] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-25 10:00:48] [INFO] [main.go:121] Captcha initialized with Redis store
+[2025-09-25 10:00:48] [INFO] [database.go:125] Test user already exists
+[2025-09-25 10:00:48] [INFO] [main.go:140] Test data setup completed
+[2025-09-25 10:00:48] [INFO] [main.go:159] Server starting on port 8080
+[2025-09-25 10:02:09] [INFO] [file_controller.go:152] Downloading file with ID 1 for user 2
+[2025-09-25 10:02:09] [INFO] [file_service.go:142] File retrieved successfully, ID: 1, Name: 陈浩滨简历.pdf
+[2025-09-25 10:02:09] [INFO] [file_controller.go:164] Providing file download for '陈浩滨简历.pdf'
+[2025-09-25 10:03:44] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 1, Name: Root
+[2025-09-25 10:03:44] [ERROR] [file_controller.go:80] User 2 does not have permission to access folder 1
+[2025-09-25 10:04:00] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-25 10:04:00] [INFO] [file_controller.go:94] Uploading file 'Skylar Grey - Stand By Me.flac' (size: 51316303) to folder 2 for user 2
+[2025-09-25 10:04:00] [INFO] [file_service.go:89] File uploaded successfully, ID: 5, Name: Skylar Grey - Stand By Me.flac
+[2025-09-25 10:04:00] [INFO] [file_controller.go:108] File uploaded successfully, ID: 5, Name: Skylar Grey - Stand By Me.flac
+[2025-09-25 10:44:32] [ERROR] [file_controller.go:47] Failed to parse form data: unexpected EOF
+[2025-09-25 10:44:32] [ERROR] [file_controller.go:47] Failed to parse form data: unexpected EOF
+[2025-09-25 10:44:32] [ERROR] [file_controller.go:47] Failed to parse form data: unexpected EOF

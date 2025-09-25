@@ -10,7 +10,7 @@ import (
 )
 
 // 32 字节的 AES-256 Key（建议放到配置文件或环境变量，而不是写死）
-var encryptionKey = []byte("cloud-storage-secret-key-1234567")
+var encryptionKey = []byte("cloud-storage-secret-key-1234567890abcd")
 
 // EncryptTokenToUuid 使用 AES-GCM 加密 token，并转成 UUID-like 格式
 func EncryptTokenToUuid(token string) (string, error) {
@@ -38,12 +38,10 @@ func EncryptTokenToUuid(token string) (string, error) {
 	// 5. 转 hex 编码
 	encoded := hex.EncodeToString(ciphertext)
 
-	// 6. 格式化成 UUID-like (确保总长度足够)
+	// 6. 格式化成 UUID-like
 	if len(encoded) < 32 {
 		return "", fmt.Errorf("encoded too short")
 	}
-	
-	// 使用前32个字符格式化为UUID-like
 	uuid := fmt.Sprintf("%s-%s-%s-%s-%s",
 		encoded[0:8],
 		encoded[8:12],
@@ -63,16 +61,11 @@ func DecryptUuidToToken(uuid string) (string, error) {
 			cleanUuid += string(ch)
 		}
 	}
-	
-	// 检查清理后的UUID长度
-	if len(cleanUuid) < 32 {
-		return "", fmt.Errorf("invalid uuid format: too short, length=%d", len(cleanUuid))
-	}
 
 	// 2. 还原 hex 数据
 	ciphertext, err := hex.DecodeString(cleanUuid)
 	if err != nil {
-		return "", fmt.Errorf("failed to decode hex: %w, uuid=%s, cleanUuid=%s", err, uuid, cleanUuid)
+		return "", fmt.Errorf("failed to decode hex: %w", err)
 	}
 
 	// 3. 创建 AES 解密器
@@ -88,7 +81,7 @@ func DecryptUuidToToken(uuid string) (string, error) {
 
 	nonceSize := gcm.NonceSize()
 	if len(ciphertext) < nonceSize {
-		return "", fmt.Errorf("ciphertext too short, ciphertext length=%d, nonceSize=%d", len(ciphertext), nonceSize)
+		return "", fmt.Errorf("ciphertext too short")
 	}
 
 	// 4. 拆分 nonce 和密文
@@ -97,7 +90,7 @@ func DecryptUuidToToken(uuid string) (string, error) {
 	// 5. 解密
 	plaintext, err := gcm.Open(nil, nonce, ciphertext, nil)
 	if err != nil {
-		return "", fmt.Errorf("failed to decrypt: %w, uuid=%s", err, uuid)
+		return "", fmt.Errorf("failed to decrypt: %w", err)
 	}
 
 	return string(plaintext), nil

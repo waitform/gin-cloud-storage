@@ -113,3 +113,24 @@
 [2025-09-24 11:01:53] [INFO] [share_service.go:175] Visit count incremented for share with ID: 1, new count: 1
 [2025-09-24 11:01:53] [INFO] [file_service.go:142] File retrieved successfully, ID: 1, Name: 陈浩滨简历.pdf
 [2025-09-24 11:01:53] [INFO] [share_controller.go:348] Providing shared file download for '陈浩滨简历.pdf'
+[2025-09-24 14:36:03] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-24 14:36:03] [INFO] [main.go:60] Application starting...
+[2025-09-24 14:36:03] [INFO] [main.go:85] Redis initialized successfully at redis:6379
+[2025-09-24 14:36:03] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-24 14:36:03] [INFO] [database.go:49] Database connection established successfully
+[2025-09-24 14:36:03] [INFO] [database.go:59] Database auto migration completed
+[2025-09-24 14:36:03] [INFO] [main.go:96] Database initialized successfully
+[2025-09-24 14:36:03] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-24 14:36:03] [INFO] [main.go:121] Captcha initialized with Redis store
+[2025-09-24 14:36:03] [INFO] [database.go:125] Test user already exists
+[2025-09-24 14:36:03] [INFO] [main.go:140] Test data setup completed
+[2025-09-24 14:36:03] [INFO] [main.go:159] Server starting on port 8080
+[2025-09-24 14:36:14] [INFO] [share_service.go:79] Share created successfully with token 4da20daf-71d6-4f5c-a9a9-cd7373244d76 for file 1
+[2025-09-24 14:36:14] [INFO] [share_controller.go:129] Share created successfully with token: 4da20daf-71d6-4f5c-a9a9-cd7373244d76
+[2025-09-24 14:36:34] [INFO] [share_service.go:106] Share retrieved successfully with token 4da20daf-71d6-4f5c-a9a9-cd7373244d76
+[2025-09-24 14:36:34] [INFO] [share_service.go:192] Password validation successful for share with ID: 1
+[2025-09-24 14:36:34] [INFO] [share_controller.go:298] Password validation successful for share with token: 4da20daf-71d6-4f5c-a9a9-cd7373244d76
+[2025-09-24 14:37:02] [INFO] [share_service.go:106] Share retrieved successfully with token 4da20daf-71d6-4f5c-a9a9-cd7373244d76
+[2025-09-24 14:37:02] [INFO] [share_service.go:174] Visit count incremented for share with ID: 1, new count: 1
+[2025-09-24 14:37:02] [INFO] [file_service.go:142] File retrieved successfully, ID: 1, Name: 陈浩滨简历.pdf
+[2025-09-24 14:37:02] [INFO] [share_controller.go:348] Providing shared file download for '陈浩滨简历.pdf'

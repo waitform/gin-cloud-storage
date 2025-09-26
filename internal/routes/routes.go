@@ -48,6 +48,12 @@ func SetupRoutes(
 			fileGroup.POST("/upload", fileController.UploadFiles)
 			fileGroup.GET("/:id/download", fileController.DownloadFile)
 			fileGroup.DELETE("/:id", fileController.DeleteFile)
+
+			// 断点续传相关路由
+			fileGroup.POST("/upload/prepare", fileController.PrepareUpload)
+			fileGroup.POST("/upload/chunk", fileController.UploadChunk)
+			fileGroup.POST("/upload/complete", fileController.CompleteUpload)
+			fileGroup.GET("/upload/progress/:session_id", fileController.GetUploadProgress)
 		}
 
 		// 分享相关路由
@@ -64,7 +70,6 @@ func SetupRoutes(
 	// 公开的分享路由（无需认证）
 	sharePublicGroup := r.Group("/api/v1/shares")
 	{
-		// 注意：获取分享信息现在也需要密码
 
 		sharePublicGroup.POST("/token/:token/verify", shareController.ValidateSharePassword)
 

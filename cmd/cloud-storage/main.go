@@ -23,6 +23,7 @@ var (
 	userService      *services.UserService
 	shareService     *services.ShareService
 	storageService   *services.StorageService
+	uploadService    *services.UploadService
 	folderController *controllers.FolderController
 	fileController   *controllers.FileController
 	userController   *controllers.UserController
@@ -42,7 +43,7 @@ func main() {
 
 // initApp 初始化应用
 func initApp() {
-	config = configs.LoadConfig()
+	config, _ = configs.LoadConfig()
 	initLogger()
 	initRedis()
 	initDatabase()
@@ -110,6 +111,8 @@ func initServices() {
 
 	// 初始化分享服务
 	shareService = services.NewShareService(db.DB)
+	// 初始化上传服务
+	uploadService = services.NewUploadService(db.DB, config.Storage.ChunkSize)
 }
 
 // initCaptcha 初始化验证码
@@ -129,7 +132,8 @@ func initCaptcha() {
 func initControllers() {
 	folderController = controllers.NewFolderController(folderService)
 	storageService = services.NewStorageService()
-	fileController = controllers.NewFileController(fileService, folderService, storageService)
+	uploadpath := config.Storage.UploadPath
+	fileController = controllers.NewFileController(fileService, folderService, storageService, uploadService, uploadpath)
 	userController = controllers.NewUserController(userService, captcha)
 	shareController = controllers.NewShareController(db.DB, shareService, fileService, redisClient)
 }

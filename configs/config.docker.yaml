@@ -14,7 +14,7 @@ redis:
 storage:
   user_dir_pattern: "uploads/user_{userID}"
   default_quota: "1073741824"  # 1GB in bytes
-
+  chunk_size: 3048576  # 3MB in bytes
 log:
   level: "INFO"
   path: "logs"

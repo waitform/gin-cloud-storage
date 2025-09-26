@@ -100,3 +100,11 @@
 [2025-09-25 10:44:32] [ERROR] [file_controller.go:47] Failed to parse form data: unexpected EOF
 [2025-09-25 10:44:32] [ERROR] [file_controller.go:47] Failed to parse form data: unexpected EOF
 [2025-09-25 10:44:32] [ERROR] [file_controller.go:47] Failed to parse form data: unexpected EOF
+[2025-09-25 16:22:27] [ERROR] [file_controller.go:47] Failed to parse form data: request Content-Type isn't multipart/form-data
+[2025-09-25 16:22:27] [ERROR] [file_controller.go:47] Failed to parse form data: request Content-Type isn't multipart/form-data
+[2025-09-25 16:25:19] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiJmNWFhMmY3Zi1kNDdmLTQwY2EtYmZmOC0yMjY0N2ZhMzNjODgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODc5MzIwOCwibmJmIjoxNzU4Nzg5NjA4LCJpYXQiOjE3NTg3ODk2MDh9.FydHBhHiRIkdkNg7ZeEOf625ryE75fAtOG7AXXqR9hI, error: token has invalid claims: token is expired
+[2025-09-25 16:26:27] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiJmNWFhMmY3Zi1kNDdmLTQwY2EtYmZmOC0yMjY0N2ZhMzNjODgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODc5MzIwOCwibmJmIjoxNzU4Nzg5NjA4LCJpYXQiOjE3NTg3ODk2MDh9.FydHBhHiRIkdkNg7ZeEOf625ryE75fAtOG7AXXqR9hI, error: token has invalid claims: token is expired
+[2025-09-25 16:26:28] [WARN] [share_auth.go:52] Invalid or expired share token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaGFyZV9pZCI6MSwidG9rZW4iOiJmNWFhMmY3Zi1kNDdmLTQwY2EtYmZmOC0yMjY0N2ZhMzNjODgiLCJpc3MiOiJnaW4tY2xvdWQtc3RvcmFnZS1zaGFyZSIsImV4cCI6MTc1ODc5MzIwOCwibmJmIjoxNzU4Nzg5NjA4LCJpYXQiOjE3NTg3ODk2MDh9.FydHBhHiRIkdkNg7ZeEOf625ryE75fAtOG7AXXqR9hI, error: token has invalid claims: token is expired
+[2025-09-25 16:26:43] [INFO] [file_controller.go:152] Downloading file with ID 1 for user 2
+[2025-09-25 16:26:43] [INFO] [file_service.go:142] File retrieved successfully, ID: 1, Name: 陈浩滨简历.pdf
+[2025-09-25 16:26:43] [INFO] [file_controller.go:164] Providing file download for '陈浩滨简历.pdf'

@@ -15,7 +15,7 @@ storage:
   upload_path: "uploads"
   user_dir_pattern: "user_%d"  # 用户目录命名模式，%d会被用户ID替换
   default_quota: "1073741824"  # 1GB in bytes
-  chunk_size: 3048576  # 3MB in bytes
+  chunk_size: 3145728  # 3MB in bytes
 
 log:
   level: "DEBUG"

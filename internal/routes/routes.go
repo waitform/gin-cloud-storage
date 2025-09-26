@@ -60,8 +60,8 @@ func SetupRoutes(
 		shareGroup := authGroup.Group("/shares")
 		{
 			shareGroup.POST("/", shareController.CreateShare)
-			shareGroup.GET("/:id", shareController.GetShareByID)
-			shareGroup.GET("/my", shareController.GetMyShares)
+			shareGroup.GET("/:id", shareController.GetShare)
+			shareGroup.GET("/my", shareController.ListShares)
 			shareGroup.DELETE("/:id", shareController.DeleteShare)
 			shareGroup.POST("/:id/cancel", shareController.CancelShare)
 		}
@@ -71,7 +71,7 @@ func SetupRoutes(
 	sharePublicGroup := r.Group("/api/v1/shares")
 	{
 
-		sharePublicGroup.POST("/token/:token/verify", shareController.ValidateSharePassword)
+		sharePublicGroup.POST("/token/:token/verify", shareController.AccessShare)
 
 		// 使用中间件保护的下载路由
 		shareAuthloadGroup := sharePublicGroup.Group("/token/:token")

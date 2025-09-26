@@ -3,12 +3,95 @@ package controllers
 import (
 	"net/http"
 	"strconv"
+	"time"
 
+	"gin-cloud-storage/internal/models"
 	"gin-cloud-storage/internal/services"
 	"gin-cloud-storage/internal/utils"
 
 	"github.com/gin-gonic/gin"
 )
+
+// FolderDTO 用于API响应的文件夹数据传输对象
+type FolderDTO struct {
+	ID        uint             `json:"id"`
+	CreatedAt time.Time        `json:"created_at"`
+	UpdatedAt time.Time        `json:"updated_at"`
+	Name      string           `json:"name"`
+	ParentID  *uint            `json:"parent_id"`
+	UserID    uint             `json:"user_id"`
+	DeletedAt *time.Time       `json:"deleted_at"`
+	Children  []*FolderDTO     `json:"children,omitempty"`
+	Files     []*FolderFileDTO `json:"files,omitempty"`
+}
+
+// FolderFileDTO 文件夹中的简化文件信息
+type FolderFileDTO struct {
+	ID        uint      `json:"id"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+	Name      string    `json:"name"`
+	Size      int64     `json:"size"`
+}
+
+// ToFolderDTO 将Folder模型转换为DTO
+func ToFolderDTO(folder *models.Folder) *FolderDTO {
+	var deletedAt *time.Time
+	if folder.DeletedAt.Valid {
+		deletedAt = &folder.DeletedAt.Time
+	}
+
+	dto := &FolderDTO{
+		ID:        folder.ID,
+		CreatedAt: folder.CreatedAt,
+		UpdatedAt: folder.UpdatedAt,
+		Name:      folder.Name,
+		ParentID:  folder.ParentID,
+		UserID:    folder.UserID,
+		DeletedAt: deletedAt,
+	}
+
+	// 转换子文件夹
+	if folder.Children != nil {
+		dto.Children = make([]*FolderDTO, len(folder.Children))
+		for i := range folder.Children {
+			dto.Children[i] = &FolderDTO{
+				ID:        folder.Children[i].ID,
+				CreatedAt: folder.Children[i].CreatedAt,
+				UpdatedAt: folder.Children[i].UpdatedAt,
+				Name:      folder.Children[i].Name,
+				ParentID:  folder.Children[i].ParentID,
+				UserID:    folder.Children[i].UserID,
+				DeletedAt: deletedAt,
+			}
+		}
+	}
+
+	// 转换文件
+	if folder.Files != nil {
+		dto.Files = make([]*FolderFileDTO, len(folder.Files))
+		for i := range folder.Files {
+			dto.Files[i] = &FolderFileDTO{
+				ID:        folder.Files[i].ID,
+				CreatedAt: folder.Files[i].CreatedAt,
+				UpdatedAt: folder.Files[i].UpdatedAt,
+				Name:      folder.Files[i].Name,
+				Size:      folder.Files[i].Size,
+			}
+		}
+	}
+
+	return dto
+}
+
+// ToFolderListDTO 将文件夹模型列表转换为DTO列表
+func ToFolderListDTO(folders []*models.Folder) []*FolderDTO {
+	folderDTOs := make([]*FolderDTO, len(folders))
+	for i, folder := range folders {
+		folderDTOs[i] = ToFolderDTO(folder)
+	}
+	return folderDTOs
+}
 
 type FolderController struct {
 	folderService *services.FolderService
@@ -49,7 +132,7 @@ func (c *FolderController) GetRootFolders(ctx *gin.Context) {
 	}
 
 	utils.Info("Returning %d root folders for user %d", len(folders), userID)
-	ctx.JSON(http.StatusOK, folders)
+	ctx.JSON(http.StatusOK, ToFolderListDTO(folders))
 }
 
 // GetFolder 获取文件夹详情
@@ -95,7 +178,7 @@ func (c *FolderController) GetFolder(ctx *gin.Context) {
 	}
 
 	utils.Info("Returning folder details, ID: %d, Name: %s", folder.ID, folder.Name)
-	ctx.JSON(http.StatusOK, folder)
+	ctx.JSON(http.StatusOK, ToFolderDTO(folder))
 }
 
 // CreateFolder 创建文件夹
@@ -138,5 +221,5 @@ func (c *FolderController) CreateFolder(ctx *gin.Context) {
 	}
 
 	utils.Info("Folder created successfully, ID: %d, Name: %s", folder.ID, folder.Name)
-	ctx.JSON(http.StatusCreated, folder)
+	ctx.JSON(http.StatusCreated, ToFolderDTO(folder))
 }

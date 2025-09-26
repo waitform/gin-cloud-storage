@@ -10,7 +10,7 @@ type Folder struct {
 	ParentID *uint    `json:"parent_id"`
 	Parent   *Folder  `gorm:"foreignKey:ParentID" json:"parent"`
 	UserID   uint     `gorm:"not null" json:"user_id"`
-	User     User     `gorm:"foreignKey:UserID" json:"user"`
+	User     User     `gorm:"foreignKey:UserID" json:"-"`
 	Files    []File   `gorm:"foreignKey:FolderID" json:"files"`
 	Children []Folder `gorm:"foreignKey:ParentID" json:"children"`
 }

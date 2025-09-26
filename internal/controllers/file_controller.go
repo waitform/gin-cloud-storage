@@ -1,12 +1,11 @@
 package controllers
 
 import (
-	"fmt"
 	"io"
 	"net/http"
 	"os"
-	"path/filepath"
 	"strconv"
+	"time"
 
 	"github.com/gin-gonic/gin"
 	"github.com/gin-gonic/gin/binding"
@@ -17,6 +16,50 @@ import (
 
 	"gin-cloud-storage/internal/utils"
 )
+
+// FileDTO 用于API响应的文件数据传输对象
+type FileDTO struct {
+	ID        uint       `json:"id"`
+	CreatedAt time.Time  `json:"created_at"`
+	UpdatedAt time.Time  `json:"updated_at"`
+	Name      string     `json:"name"`
+	Path      string     `json:"path"`
+	FolderID  uint       `json:"folder_id"`
+	UserID    uint       `json:"user_id"`
+	Size      int64      `json:"size"`
+	MD5       string     `json:"md5"`
+	DeletedAt *time.Time `json:"deleted_at"`
+}
+
+// ToFileDTO 将File模型转换为DTO
+func ToFileDTO(file *models.File) *FileDTO {
+	var deletedAt *time.Time
+	if file.DeletedAt.Valid {
+		deletedAt = &file.DeletedAt.Time
+	}
+	
+	return &FileDTO{
+		ID:        file.ID,
+		CreatedAt: file.CreatedAt,
+		UpdatedAt: file.UpdatedAt,
+		Name:      file.Name,
+		Path:      file.Path,
+		FolderID:  file.FolderID,
+		UserID:    file.UserID,
+		Size:      file.Size,
+		MD5:       file.MD5,
+		DeletedAt: deletedAt,
+	}
+}
+
+// FileListDTO 将文件模型列表转换为DTO列表
+func ToFileListDTO(files []*models.File) []*FileDTO {
+	fileDTOs := make([]*FileDTO, len(files))
+	for i, file := range files {
+		fileDTOs[i] = ToFileDTO(file)
+	}
+	return fileDTOs
+}
 
 type FileController struct {
 	fileService    *services.FileService
@@ -103,7 +146,7 @@ func (c *FileController) UploadFiles(ctx *gin.Context) {
 		return
 	}
 
-	var uploaded []*models.File
+	var uploaded []*FileDTO
 	// 上传文件
 	for _, file := range files {
 		// 获取MD5值
@@ -118,7 +161,7 @@ func (c *FileController) UploadFiles(ctx *gin.Context) {
 		}
 
 		utils.Info("File processed successfully, ID: %d, Name: %s", fileModel.ID, fileModel.Name)
-		uploaded = append(uploaded, fileModel)
+		uploaded = append(uploaded, ToFileDTO(fileModel))
 	}
 
 	ctx.JSON(http.StatusCreated, uploaded)
@@ -387,16 +430,6 @@ func (c *FileController) UploadChunk(ctx *gin.Context) {
 		return
 	}
 
-	// 保存分片到临时目录
-	// 创建用户临时目录
-	userTempDir := filepath.Join(c.uploadPath, "temp", fmt.Sprintf("user_%d", userIDValue.(uint)))
-	err = os.MkdirAll(userTempDir, os.ModePerm)
-	if err != nil {
-		utils.Error("Failed to create user temp directory: %v", err)
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to create temp directory"})
-		return
-	}
-
 	// 检查ChunkIndex是否为空
 	if req.ChunkIndex == nil {
 		utils.Error("ChunkIndex is required")
@@ -404,16 +437,14 @@ func (c *FileController) UploadChunk(ctx *gin.Context) {
 		return
 	}
 
-	// 生成分片文件路径
-	chunkPath := filepath.Join(userTempDir, fmt.Sprintf("session_%d_chunk_%d", req.SessionID, *req.ChunkIndex))
-
 	// 调用服务层处理分片上传
-	err = c.uploadService.UploadChunk(
+	chunkPath, err := c.uploadService.UploadChunk(
+		userIDValue.(uint),
 		req.SessionID,
 		*req.ChunkIndex,
-		chunkPath,
-		int64(chunkFile.Size),
+		chunkFile,
 		req.ChunkMD5,
+		c.uploadPath,
 	)
 	if err != nil {
 		utils.Error("Failed to upload chunk: %v", err)

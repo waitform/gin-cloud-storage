@@ -164,3 +164,131 @@
 [2025-09-26 06:00:22] [INFO] [upload_service.go:219] Chunk 2 uploaded successfully for session 16
 [2025-09-26 06:00:22] [INFO] [upload_service.go:219] Chunk 3 uploaded successfully for session 16
 [2025-09-26 06:00:22] [INFO] [upload_service.go:320] Upload completed successfully, file ID: 7, name: 10mb_test_file.txt
+[2025-09-26 06:11:36] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 06:11:36] [INFO] [upload_service.go:219] Chunk 0 uploaded successfully for session 17
+[2025-09-26 06:11:36] [INFO] [upload_service.go:219] Chunk 1 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 2 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 3 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 4 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 5 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 6 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 7 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 8 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 9 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 10 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 11 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 12 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 13 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 14 uploaded successfully for session 17
+[2025-09-26 06:11:37] [INFO] [upload_service.go:219] Chunk 15 uploaded successfully for session 17
+[2025-09-26 06:11:38] [INFO] [upload_service.go:219] Chunk 16 uploaded successfully for session 17
+[2025-09-26 06:11:38] [ERROR] [file_controller.go:482] Failed to complete upload: not all chunks are uploaded, uploaded: 17, total: 18
+[2025-09-26 06:13:27] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 06:13:27] [INFO] [main.go:61] Application starting...
+[2025-09-26 06:13:27] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 06:13:27] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 06:13:27] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 06:13:28] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 06:13:28] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 06:13:28] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 06:13:28] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 06:13:28] [INFO] [database.go:131] Test user already exists
+[2025-09-26 06:13:28] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 06:13:28] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 06:16:32] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 06:17:38] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 06:17:38] [INFO] [upload_service.go:219] Chunk 0 uploaded successfully for session 18
+[2025-09-26 06:17:38] [INFO] [upload_service.go:219] Chunk 1 uploaded successfully for session 18
+[2025-09-26 06:17:39] [INFO] [upload_service.go:219] Chunk 2 uploaded successfully for session 18
+[2025-09-26 06:17:39] [INFO] [upload_service.go:219] Chunk 3 uploaded successfully for session 18
+[2025-09-26 06:17:39] [INFO] [upload_service.go:320] Upload completed successfully, file ID: 8, name: new_10mb_test_file.txt
+[2025-09-26 09:53:45] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 09:53:45] [INFO] [main.go:61] Application starting...
+[2025-09-26 09:53:45] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 09:53:45] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 09:53:45] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 09:53:45] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 09:53:45] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 09:53:45] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 09:53:45] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 09:53:45] [INFO] [database.go:131] Test user already exists
+[2025-09-26 09:53:45] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 09:53:45] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 09:55:55] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 09:55:55] [INFO] [main.go:61] Application starting...
+[2025-09-26 09:55:55] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 09:55:55] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 09:55:55] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 09:55:55] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 09:55:55] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 09:55:55] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 09:55:55] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 09:55:55] [INFO] [database.go:131] Test user already exists
+[2025-09-26 09:55:55] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 09:55:55] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 09:59:06] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 09:59:06] [INFO] [main.go:61] Application starting...
+[2025-09-26 09:59:06] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 09:59:06] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 09:59:06] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 09:59:07] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 09:59:07] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 09:59:07] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 09:59:07] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 09:59:07] [INFO] [database.go:131] Test user already exists
+[2025-09-26 09:59:07] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 09:59:07] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 09:59:08] [INFO] [folder_controller.go:81] Getting folder with ID 2
+[2025-09-26 09:59:08] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 09:59:08] [INFO] [folder_controller.go:97] Returning folder details, ID: 2, Name: Root
+[2025-09-26 10:03:28] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 10:03:28] [INFO] [main.go:61] Application starting...
+[2025-09-26 10:03:28] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 10:03:28] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 10:03:28] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 10:03:28] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 10:03:28] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 10:03:28] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 10:03:28] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 10:03:28] [INFO] [database.go:131] Test user already exists
+[2025-09-26 10:03:28] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 10:03:28] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 10:03:39] [INFO] [folder_controller.go:81] Getting folder with ID 2
+[2025-09-26 10:03:39] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 10:03:39] [INFO] [folder_controller.go:97] Returning folder details, ID: 2, Name: Root
+[2025-09-26 10:23:55] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 10:23:55] [INFO] [main.go:61] Application starting...
+[2025-09-26 10:23:55] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 10:23:55] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 10:23:55] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 10:23:56] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 10:23:56] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 10:23:56] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 10:23:56] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 10:23:56] [INFO] [database.go:131] Test user already exists
+[2025-09-26 10:23:56] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 10:23:56] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 10:24:07] [INFO] [folder_controller.go:121] Getting folder with ID 2
+[2025-09-26 10:24:07] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 10:24:07] [INFO] [folder_controller.go:137] Returning folder details, ID: 2, Name: Root
+[2025-09-26 10:40:06] [INFO] [folder_controller.go:121] Getting folder with ID 2
+[2025-09-26 10:40:06] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 10:40:06] [INFO] [folder_controller.go:137] Returning folder details, ID: 2, Name: Root
+[2025-09-26 10:41:41] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 10:41:41] [INFO] [main.go:61] Application starting...
+[2025-09-26 10:41:41] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 10:41:41] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 10:41:41] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 10:41:41] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 10:41:41] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 10:41:41] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 10:41:41] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 10:41:41] [INFO] [database.go:131] Test user already exists
+[2025-09-26 10:41:41] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 10:41:41] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 10:43:16] [INFO] [folder_controller.go:208] Creating folder 'New Folder' under parent 0 for user 2
+[2025-09-26 10:43:16] [ERROR] [folder_controller.go:212] Failed to create folder 'New Folder' under parent 0 for user 2: record not found
+[2025-09-26 10:43:21] [INFO] [folder_controller.go:158] Getting folder with ID 2
+[2025-09-26 10:43:21] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 10:43:21] [INFO] [folder_controller.go:174] Returning folder details, ID: 2, Name: Root
+[2025-09-26 10:54:12] [ERROR] [file_controller.go:428] Failed to get chunk file: http: no such file

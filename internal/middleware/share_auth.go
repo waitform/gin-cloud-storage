@@ -40,7 +40,7 @@ func (m *ShareAuthMiddleware) ValidateShareToken() gin.HandlerFunc {
 
 		if shareToken == "" {
 			utils.Warn("Share token is required for token: %s", token)
-			// 重定向到验证界面
+
 			ctx.JSON(http.StatusUnauthorized, gin.H{"error": "share_token验证失败"})
 			ctx.Abort()
 			return

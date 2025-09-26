@@ -2,6 +2,8 @@ package services
 
 import (
 	"fmt"
+	"io"
+	"mime/multipart"
 	"os"
 	"path/filepath"
 	"time"
@@ -85,6 +87,15 @@ func (s *UploadService) InitiateUploadSession(
 		return session, true, nil
 	}
 
+	// 检查用户当前进行的上传任务数量是否超过限制（每个用户最多同时进行3个上传任务）
+	activeSessions, err := models.GetActiveUploadSessionsByUser(s.Db, userID)
+	if err != nil {
+		return nil, false, fmt.Errorf("failed to get user active upload sessions: %w", err)
+	}
+	if len(activeSessions) >= 3 {
+		return nil, false, fmt.Errorf("user has reached maximum concurrent upload sessions limit (3)")
+	}
+
 	// 创建新的上传会话
 	session = &models.UploadSession{
 		UserID:         userID,
@@ -133,7 +144,7 @@ func (s *UploadService) GetMissingChunks(sessionID uint) ([]int, error) {
 	// 计算缺失的分片
 	missingChunks := []int{}
 	uploadedCount := 0
-	
+
 	// 分片索引从0开始（数据库中也是0基索引）
 	for i := 0; i < session.ChunkCount; i++ {
 		if _, exists := uploadedChunks[i]; exists {
@@ -155,69 +166,112 @@ func (s *UploadService) GetMissingChunks(sessionID uint) ([]int, error) {
 
 // UploadChunk 上传分片
 func (s *UploadService) UploadChunk(
+	userID uint,
 	sessionID uint,
 	chunkIndex int,
-	chunkPath string,
-	chunkSize int64,
+	chunkFile *multipart.FileHeader,
 	chunkMD5 string,
-) error {
+	uploadPath string,
+) (string, error) {
 	// 获取上传会话
 	session, err := models.GetUploadSessionByID(s.Db, sessionID)
 	if err != nil {
-		return fmt.Errorf("failed to get upload session: %w", err)
+		return "", fmt.Errorf("failed to get upload session: %w", err)
 	}
 
 	// 检查会话状态
 	if session.Status != "uploading" {
-		return fmt.Errorf("upload session is not in uploading status")
+		return "", fmt.Errorf("upload session is not in uploading status")
 	}
 
 	// 检查分片索引是否有效
 	if chunkIndex < 0 || chunkIndex >= session.ChunkCount {
-		return fmt.Errorf("invalid chunk index: %d", chunkIndex)
+		return "", fmt.Errorf("invalid chunk index: %d", chunkIndex)
 	}
+
+	// 创建用户临时目录
+	userTempDir := filepath.Join(uploadPath, "temp", fmt.Sprintf("user_%d", userID))
+	err = os.MkdirAll(userTempDir, os.ModePerm)
+	if err != nil {
+		return "", fmt.Errorf("failed to create user temp directory: %w", err)
+	}
+
+	// 生成分片文件路径
+	chunkPath := filepath.Join(userTempDir, fmt.Sprintf("session_%d_chunk_%d", sessionID, chunkIndex))
+
+	// 保存分片文件
+	err = s.saveChunkFile(chunkFile, chunkPath)
+	if err != nil {
+		_ = os.Remove(chunkPath) // 尝试清理
+		return "", fmt.Errorf("failed to save chunk file: %w", err)
+	}
+
+	// 验证文件MD5
+	calculatedMD5, err := utils.FileMD5(chunkPath)
+	if err != nil {
+		_ = os.Remove(chunkPath) // 清理已保存的分片文件
+		return "", fmt.Errorf("failed to calculate chunk MD5: %w", err)
+	}
+
+	if calculatedMD5 != chunkMD5 {
+		_ = os.Remove(chunkPath) // MD5不匹配时清理已保存的分片文件
+		return "", fmt.Errorf("chunk MD5 mismatch")
+	}
+
+	// 获取分片大小
+	chunkSize := chunkFile.Size
 
 	// 检查分片是否已存在
 	chunk, err := models.GetUploadChunk(s.Db, sessionID, chunkIndex)
 	if err != nil && err != gorm.ErrRecordNotFound {
-		return fmt.Errorf("failed to query chunk: %w", err)
+		_ = os.Remove(chunkPath) // 清理已保存的分片文件
+		return "", fmt.Errorf("failed to query chunk: %w", err)
 	}
 
+	var oldChunkPath string
 	// 如果分片记录不存在，则创建新记录
 	if err == gorm.ErrRecordNotFound {
 		chunk = &models.UploadChunk{
 			SessionID:  sessionID,
 			ChunkIndex: chunkIndex,
 			ChunkPath:  chunkPath,
-			ChunkSize:  chunkSize,
+			ChunkSize:  int64(chunkSize),
 			MD5:        chunkMD5,
 			Uploaded:   true, // 标记为已上传
 		}
 		err = models.CreateUploadChunk(s.Db, chunk)
 		if err != nil {
-			return fmt.Errorf("failed to create chunk record: %w", err)
+			_ = os.Remove(chunkPath) // 清理已保存的分片文件
+			return "", fmt.Errorf("failed to create chunk record: %w", err)
 		}
 	} else {
 		// 如果分片记录已存在，更新记录
+		oldChunkPath = chunk.ChunkPath // 保存旧路径以便清理
 		chunk.ChunkPath = chunkPath
-		chunk.ChunkSize = chunkSize
+		chunk.ChunkSize = int64(chunkSize)
 		chunk.MD5 = chunkMD5
 		chunk.Uploaded = true
 		err = models.UpdateUploadChunk(s.Db, chunk)
 		if err != nil {
-			return fmt.Errorf("failed to update chunk record: %w", err)
+			_ = os.Remove(chunkPath) // 清理已保存的分片文件
+			return "", fmt.Errorf("failed to update chunk record: %w", err)
 		}
+	}
+
+	// 清理旧的分片文件
+	if oldChunkPath != "" && oldChunkPath != chunkPath {
+		_ = os.Remove(oldChunkPath)
 	}
 
 	// 更新上传会话的已上传分片数
 	session.UploadedChunks++
 	err = s.Db.Model(&models.UploadSession{}).Where("id = ?", sessionID).Update("uploaded_chunks", session.UploadedChunks).Error
 	if err != nil {
-		return fmt.Errorf("failed to update session uploaded chunks count: %w", err)
+		return chunkPath, fmt.Errorf("failed to update session uploaded chunks count: %w", err)
 	}
 
 	utils.Info("Chunk %d uploaded successfully for session %d", chunkIndex, sessionID)
-	return nil
+	return chunkPath, nil
 }
 
 // CompleteUpload 完成上传，合并分片并创建文件记录
@@ -344,5 +398,76 @@ func (s *UploadService) CancelUpload(sessionID uint) error {
 	}
 
 	utils.Info("Upload session %d cancelled", sessionID)
+	return nil
+}
+
+// CleanupExpiredSessions 清理过期的上传会话及相关临时文件
+func (s *UploadService) CleanupExpiredSessions() error {
+	// 获取所有过期的上传会话
+	expiredSessions, err := models.GetExpiredUploadSessions(s.Db)
+	if err != nil {
+		return fmt.Errorf("failed to get expired upload sessions: %w", err)
+	}
+
+	// 遍历并清理每个过期会话
+	for _, session := range expiredSessions {
+		// 获取会话相关的所有分片
+		var chunks []models.UploadChunk
+		err := s.Db.Where("session_id = ?", session.ID).Find(&chunks).Error
+		if err != nil {
+			utils.Warn("Failed to get chunks for expired session %d: %v", session.ID, err)
+			continue
+		}
+
+		// 删除所有分片文件
+		for _, chunk := range chunks {
+			if chunk.ChunkPath != "" {
+				if err := os.Remove(chunk.ChunkPath); err != nil && !os.IsNotExist(err) {
+					utils.Warn("Failed to remove chunk file %s: %v", chunk.ChunkPath, err)
+				}
+			}
+		}
+
+		// 删除数据库中的分片记录
+		err = s.Db.Where("session_id = ?", session.ID).Delete(&models.UploadChunk{}).Error
+		if err != nil {
+			utils.Warn("Failed to delete chunk records for session %d: %v", session.ID, err)
+			continue
+		}
+
+		// 更新会话状态为已取消
+		err = s.Db.Model(&models.UploadSession{}).Where("id = ?", session.ID).Update("status", "cancelled").Error
+		if err != nil {
+			utils.Warn("Failed to update session %d status to cancelled: %v", session.ID, err)
+			continue
+		}
+
+		utils.Info("Cleaned up expired upload session %d", session.ID)
+	}
+
+	return nil
+}
+
+func (s *UploadService) saveChunkFile(chunkFile *multipart.FileHeader, chunkPath string) error {
+	// 打开上传的文件
+	src, err := chunkFile.Open()
+	if err != nil {
+		return fmt.Errorf("failed to open uploaded file: %w", err)
+	}
+	defer src.Close()
+
+	// 创建目标文件
+	dst, err := os.Create(chunkPath)
+	if err != nil {
+		return fmt.Errorf("failed to create chunk file: %w", err)
+	}
+	defer dst.Close()
+
+	// 复制文件内容
+	_, err = io.Copy(dst, src)
+	if err != nil {
+		return fmt.Errorf("failed to save chunk file: %w", err)
+	}
+
 	return nil
 }

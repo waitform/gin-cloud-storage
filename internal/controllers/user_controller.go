@@ -1,12 +1,36 @@
 package controllers
 
 import (
+	"gin-cloud-storage/internal/models"
 	"gin-cloud-storage/internal/services"
 	"gin-cloud-storage/internal/utils"
 	"net/http"
+	"time"
 
 	"github.com/gin-gonic/gin"
 )
+
+// UserDTO 用于API响应的用户数据传输对象
+type UserDTO struct {
+	ID           uint      `json:"id"`
+	CreatedAt    time.Time `json:"created_at"`
+	UpdatedAt    time.Time `json:"updated_at"`
+	Username     string    `json:"username"`
+	StorageQuota int64     `json:"storage_quota"`
+	StorageUsed  int64     `json:"storage_used"`
+}
+
+// ToUserDTO 将User模型转换为DTO
+func ToUserDTO(user *models.User) *UserDTO {
+	return &UserDTO{
+		ID:           user.ID,
+		CreatedAt:    user.CreatedAt,
+		UpdatedAt:    user.UpdatedAt,
+		Username:     user.Username,
+		StorageQuota: user.StorageQuota,
+		StorageUsed:  user.StorageUsed,
+	}
+}
 
 type UserController struct {
 	userService *services.UserService
@@ -101,10 +125,7 @@ func (c *UserController) Login(ctx *gin.Context) {
 	ctx.JSON(http.StatusOK, gin.H{
 		"message": "登录成功",
 		"token":   token,
-		"user": gin.H{
-			"id":       user.ID,
-			"username": user.Username,
-		},
+		"user":    ToUserDTO(user),
 	})
 }
 
@@ -128,14 +149,8 @@ func (c *UserController) GetUserInfo(ctx *gin.Context) {
 		return
 	}
 
-	utils.Info("User info retrieved successfully for user ID: %d", userID)
-	ctx.JSON(http.StatusOK, gin.H{
-		"id":            user.ID,
-		"username":      user.Username,
-		"storage_quota": user.StorageQuota,
-		"storage_used":  user.StorageUsed,
-		"created_at":    user.CreatedAt,
-	})
+	utils.Info("Returning user info for user ID: %d", userID)
+	ctx.JSON(http.StatusOK, ToUserDTO(user))
 }
 
 // GetCaptcha 获取验证码

@@ -1,0 +1,166 @@
+[2025-09-26 04:40:32] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 04:40:32] [INFO] [main.go:61] Application starting...
+[2025-09-26 04:40:32] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 04:40:32] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 04:40:32] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 04:40:32] [INFO] [database.go:59] Database auto migration completed
+[2025-09-26 04:40:32] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 04:40:32] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 04:40:32] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 04:40:32] [INFO] [database.go:125] Test user already exists
+[2025-09-26 04:40:32] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 04:40:32] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 04:45:30] [WARN] [jwt_auth.go:17] Missing authorization header
+[2025-09-26 04:45:59] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 04:45:59] [ERROR] [file_controller.go:287] Failed to initiate upload session: failed to create upload session: Error 1146 (42S02): Table 'cloudstorage.upload_sessions' doesn't exist
+[2025-09-26 04:47:46] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 04:47:46] [ERROR] [file_controller.go:287] Failed to initiate upload session: failed to create upload session: Error 1146 (42S02): Table 'cloudstorage.upload_sessions' doesn't exist
+[2025-09-26 04:49:32] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 04:49:32] [INFO] [main.go:61] Application starting...
+[2025-09-26 04:49:32] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 04:49:32] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 04:49:32] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 04:49:32] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 04:49:32] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 04:49:32] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 04:49:32] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 04:49:32] [INFO] [database.go:131] Test user already exists
+[2025-09-26 04:49:32] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 04:49:32] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 04:52:15] [ERROR] [file_controller.go:359] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 04:53:41] [ERROR] [file_controller.go:359] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 04:54:09] [ERROR] [file_controller.go:359] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 04:54:57] [ERROR] [file_controller.go:359] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 04:55:29] [ERROR] [file_controller.go:359] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:05:11] [ERROR] [file_controller.go:359] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:08:04] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 05:08:04] [INFO] [main.go:61] Application starting...
+[2025-09-26 05:08:04] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 05:08:04] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 05:08:04] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 05:08:05] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 05:08:05] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 05:08:05] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 05:08:05] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 05:08:05] [INFO] [database.go:131] Test user already exists
+[2025-09-26 05:08:05] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 05:08:05] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 05:08:12] [ERROR] [file_controller.go:361] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:08:31] [ERROR] [file_controller.go:361] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:10:26] [ERROR] [file_controller.go:361] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:12:39] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 05:12:39] [INFO] [main.go:61] Application starting...
+[2025-09-26 05:12:39] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 05:12:39] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 05:12:39] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 05:12:39] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 05:12:39] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 05:12:39] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 05:12:39] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 05:12:39] [INFO] [database.go:131] Test user already exists
+[2025-09-26 05:12:39] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 05:12:39] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 05:14:38] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 05:14:38] [INFO] [main.go:61] Application starting...
+[2025-09-26 05:14:38] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 05:14:38] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 05:14:38] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 05:14:39] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 05:14:39] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 05:14:39] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 05:14:39] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 05:14:39] [INFO] [database.go:131] Test user already exists
+[2025-09-26 05:14:39] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 05:14:39] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 05:17:25] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 05:17:25] [INFO] [main.go:61] Application starting...
+[2025-09-26 05:17:25] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 05:17:25] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 05:17:25] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 05:17:25] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 05:17:25] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 05:17:25] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 05:17:25] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 05:17:25] [INFO] [database.go:131] Test user already exists
+[2025-09-26 05:17:25] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 05:17:25] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 05:17:45] [ERROR] [file_controller.go:377] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:19:30] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 05:19:30] [INFO] [main.go:61] Application starting...
+[2025-09-26 05:19:30] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 05:19:30] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 05:19:30] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 05:19:30] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 05:19:30] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 05:19:30] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 05:19:30] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 05:19:30] [INFO] [database.go:131] Test user already exists
+[2025-09-26 05:19:30] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 05:19:30] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 05:19:33] [ERROR] [file_controller.go:377] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:20:10] [ERROR] [file_controller.go:385] Failed to get chunk file: http: no such file
+[2025-09-26 05:21:05] [INFO] [upload_service.go:208] Chunk 1 uploaded successfully for session 6
+[2025-09-26 05:21:19] [ERROR] [file_controller.go:377] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:23:53] [ERROR] [file_controller.go:377] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:24:13] [ERROR] [file_controller.go:377] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:25:43] [ERROR] [file_controller.go:377] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:27:39] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 05:27:39] [INFO] [main.go:61] Application starting...
+[2025-09-26 05:27:39] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 05:27:39] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 05:27:39] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 05:27:39] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 05:27:39] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 05:27:39] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 05:27:39] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 05:27:39] [INFO] [database.go:131] Test user already exists
+[2025-09-26 05:27:39] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 05:27:39] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 05:29:14] [ERROR] [file_controller.go:377] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:30:23] [INFO] [upload_service.go:208] Chunk 1 uploaded successfully for session 1
+[2025-09-26 05:32:20] [ERROR] [file_controller.go:377] Failed to bind request data: Key: 'ChunkUploadRequest.ChunkIndex' Error:Field validation for 'ChunkIndex' failed on the 'required' tag
+[2025-09-26 05:45:53] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 05:45:53] [INFO] [main.go:61] Application starting...
+[2025-09-26 05:45:53] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 05:45:53] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 05:45:53] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 05:45:53] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 05:45:53] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 05:45:53] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 05:45:53] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 05:45:53] [INFO] [database.go:131] Test user already exists
+[2025-09-26 05:45:53] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 05:45:53] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 05:45:59] [INFO] [upload_service.go:219] Chunk 0 uploaded successfully for session 11
+[2025-09-26 05:48:05] [INFO] [upload_service.go:219] Chunk 0 uploaded successfully for session 12
+[2025-09-26 05:48:05] [INFO] [upload_service.go:219] Chunk 1 uploaded successfully for session 12
+[2025-09-26 05:48:05] [ERROR] [file_controller.go:466] Failed to bind request data: Key: 'UploadCompleteRequest.FolderID' Error:Field validation for 'FolderID' failed on the 'required' tag
+[2025-09-26 05:48:25] [INFO] [upload_service.go:219] Chunk 0 uploaded successfully for session 13
+[2025-09-26 05:48:25] [INFO] [upload_service.go:219] Chunk 1 uploaded successfully for session 13
+[2025-09-26 05:48:25] [ERROR] [file_controller.go:466] Failed to bind request data: Key: 'UploadCompleteRequest.FolderID' Error:Field validation for 'FolderID' failed on the 'required' tag
+[2025-09-26 05:50:27] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 05:50:28] [INFO] [upload_service.go:219] Chunk 0 uploaded successfully for session 14
+[2025-09-26 05:50:28] [INFO] [upload_service.go:219] Chunk 1 uploaded successfully for session 14
+[2025-09-26 05:50:28] [ERROR] [file_controller.go:474] Failed to complete upload: failed to open chunk file uploads/temp/user_2/session_14_chunk_0: open uploads/temp/user_2/session_14_chunk_0: no such file or directory
+[2025-09-26 05:53:42] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-26 05:53:42] [INFO] [main.go:61] Application starting...
+[2025-09-26 05:53:42] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-26 05:53:42] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-26 05:53:42] [INFO] [database.go:49] Database connection established successfully
+[2025-09-26 05:53:42] [INFO] [database.go:65] Database auto migration completed
+[2025-09-26 05:53:42] [INFO] [main.go:97] Database initialized successfully
+[2025-09-26 05:53:42] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-26 05:53:42] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-26 05:53:42] [INFO] [database.go:131] Test user already exists
+[2025-09-26 05:53:42] [INFO] [main.go:144] Test data setup completed
+[2025-09-26 05:53:42] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-26 05:54:25] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 05:54:25] [INFO] [upload_service.go:219] Chunk 0 uploaded successfully for session 15
+[2025-09-26 05:54:26] [INFO] [upload_service.go:219] Chunk 1 uploaded successfully for session 15
+[2025-09-26 05:54:26] [INFO] [upload_service.go:320] Upload completed successfully, file ID: 6, name: 测试文件
+[2025-09-26 06:00:21] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-26 06:00:22] [INFO] [upload_service.go:219] Chunk 0 uploaded successfully for session 16
+[2025-09-26 06:00:22] [INFO] [upload_service.go:219] Chunk 1 uploaded successfully for session 16
+[2025-09-26 06:00:22] [INFO] [upload_service.go:219] Chunk 2 uploaded successfully for session 16
+[2025-09-26 06:00:22] [INFO] [upload_service.go:219] Chunk 3 uploaded successfully for session 16
+[2025-09-26 06:00:22] [INFO] [upload_service.go:320] Upload completed successfully, file ID: 7, name: 10mb_test_file.txt

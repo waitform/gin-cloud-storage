@@ -1,0 +1,17 @@
+[2025-09-27 07:42:34] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-27 07:42:34] [INFO] [main.go:61] Application starting...
+[2025-09-27 07:42:34] [INFO] [main.go:86] Redis initialized successfully at redis:6379
+[2025-09-27 07:42:34] [INFO] [database.go:31] Connecting to MySQL database
+[2025-09-27 07:42:34] [INFO] [database.go:49] Database connection established successfully
+[2025-09-27 07:42:34] [INFO] [database.go:65] Database auto migration completed
+[2025-09-27 07:42:34] [INFO] [main.go:97] Database initialized successfully
+[2025-09-27 07:42:34] [INFO] [user_service.go:24] Creating new UserService instance
+[2025-09-27 07:42:34] [INFO] [main.go:124] Captcha initialized with Redis store
+[2025-09-27 07:42:34] [INFO] [database.go:131] Test user already exists
+[2025-09-27 07:42:34] [INFO] [main.go:144] Test data setup completed
+[2025-09-27 07:42:34] [INFO] [main.go:163] Server starting on port 8080
+[2025-09-27 07:43:07] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 1, Name: Root
+[2025-09-27 07:43:07] [ERROR] [file_controller.go:96] User 2 does not have permission to access folder 1
+[2025-09-27 07:43:14] [INFO] [folder_service.go:43] Folder retrieved successfully, ID: 2, Name: Root
+[2025-09-27 07:43:14] [INFO] [file_service.go:91] File uploaded successfully, ID: 9, Name: response.pdf
+[2025-09-27 07:43:14] [INFO] [file_controller.go:120] File processed successfully, ID: 9, Name: response.pdf

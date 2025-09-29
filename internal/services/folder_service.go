@@ -17,6 +17,13 @@ func NewFolderService(db *gorm.DB) *FolderService {
 }
 
 // GetRootFolders 获取根文件夹
+type FolderDTO struct {
+	ID     uint         `json:"id"`
+	Name   string       `json:"name"`
+	UserID uint         `json:"user_id"`
+	file   *models.File `json:"file"`
+}
+
 func (s *FolderService) GetRootFolders(userID uint) ([]*models.Folder, error) {
 	utils.Debug("Getting root folders for user %d", userID)
 
@@ -99,4 +106,17 @@ func (s *FolderService) GetFolderContents(folderID uint, userID uint) ([]*models
 
 	utils.Info("Retrieved folder contents - %d subfolders, %d files", len(folders), len(files))
 	return folders, files, nil
+}
+func (s *FolderService) MoveFolder(folderID uint, parentID uint, userID uint) error {
+	utils.Debug("Moving folder %d to parent %d", folderID, parentID)
+	if !models.CheckOwnerShip(s.db, folderID, userID) || !models.CheckOwnerShip(s.db, parentID, userID) {
+		return fmt.Errorf("文件夹不属于当前用户")
+	}
+	if err := models.MoveFolder(s.db, folderID, parentID); err != nil {
+		utils.Error("Failed to move folder %d to parent %d: %v", folderID, parentID, err)
+		return err
+	}
+
+	utils.Info("Folder moved successfully from %d to %d", folderID, parentID)
+	return nil
 }

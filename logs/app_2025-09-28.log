@@ -1,0 +1,5 @@
+[2025-09-28 20:33:36] [INFO] [logger.go:75] Logger initialized successfully
+[2025-09-28 20:33:36] [INFO] [main.go:61] Application starting...
+[2025-09-28 20:33:36] [INFO] [main.go:86] Redis initialized successfully at localhost:6379
+[2025-09-28 20:33:36] [DEBUG] [database.go:25] Initializing database connection
+[2025-09-28 20:33:36] [INFO] [database.go:31] Connecting to MySQL database

@@ -298,6 +298,203 @@
 			]
 		},
 		{
+			"name": "Resumable Upload",
+			"item": [
+				{
+					"name": "Initialize Upload",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"file_name\": \"example.zip\",\n  \"file_size\": 104857600,\n  \"md5\": \"d41d8cd98f00b204e9800998ecf8427e\",\n  \"folder_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/files/upload/prepare",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"files",
+								"upload",
+								"prepare"
+							]
+						},
+						"response": []
+					}
+				},
+				{
+					"name": "Upload Chunk",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "multipart/form-data",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "session_id",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "chunk_index",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "chunk_md5",
+									"value": "d41d8cd98f00b204e9800998ecf8427e",
+									"type": "text"
+								},
+								{
+									"key": "chunk",
+									"type": "file",
+									"src": []
+								}
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/files/upload/chunk",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"files",
+								"upload",
+								"chunk"
+							]
+						},
+						"response": []
+					}
+				},
+				{
+					"name": "Complete Upload",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"session_id\": 1,\n  \"folder_id\": 1\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/files/upload/complete",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"files",
+								"upload",
+								"complete"
+							]
+						},
+						"response": []
+					}
+				},
+				{
+					"name": "Get Upload Progress",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/files/upload/progress/:session_id",
+							"host": [
+								"{{base_url}}"
+							],
+							"path": [
+								"api",
+								"v1",
+								"files",
+								"upload",
+								"progress",
+								":session_id"
+							],
+							"variable": [
+								{
+									"key": "session_id",
+									"value": "1"
+								}
+							]
+						},
+						"response": []
+					}
+				}
+			]
+		},
+		{
 			"name": "Shares",
 			"item": [
 				{

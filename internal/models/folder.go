@@ -112,3 +112,13 @@ func GetFolderContents(db *gorm.DB, folderID uint, userID uint) ([]*Folder, []*F
 
 	return folderPtrs, filePtrs, nil
 }
+
+// MoveFolder 移动文件夹
+func MoveFolder(db *gorm.DB, folderID uint, parentID uint) error {
+	return db.Model(&Folder{}).Where("id =  ?", folderID).Update("parent_id", parentID).Error
+}
+func CheckOwnerShip(db *gorm.DB, folderID uint, userID uint) bool {
+	var count int64
+	db.Model(&Folder{}).Where("id = ? AND user_id = ?", folderID, userID).Count(&count)
+	return count > 0
+}

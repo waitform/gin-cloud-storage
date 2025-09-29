@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"strconv"
 
+	"gin-cloud-storage/internal/models"
 	"gin-cloud-storage/internal/services"
 	"gin-cloud-storage/internal/utils"
 
@@ -49,6 +50,7 @@ func (c *FolderController) GetRootFolders(ctx *gin.Context) {
 	}
 
 	utils.Info("Returning %d root folders for user %d", len(folders), userID)
+	folders[0].User = models.User{}
 	ctx.JSON(http.StatusOK, folders)
 }
 
@@ -139,4 +141,37 @@ func (c *FolderController) CreateFolder(ctx *gin.Context) {
 
 	utils.Info("Folder created successfully, ID: %d, Name: %s", folder.ID, folder.Name)
 	ctx.JSON(http.StatusCreated, folder)
+}
+
+// MoveFolder 移动文件夹
+func (c *FolderController) MoveFolder(ctx *gin.Context) {
+	type MoveFolderRequest struct {
+		FolderID uint `json:"folder_id" binding:"required"`
+		ParentID uint `json:"parent_id" binding:"required"`
+	}
+	var req MoveFolderRequest
+	if err := ctx.ShouldBindJSON(&req); err != nil {
+		utils.Warn("Invalid request data for move folder: %v", err)
+		ctx.JSON(http.StatusBadRequest, gin.H{"error": err.Error()})
+		return
+	}
+	// 从JWT token中获取用户ID
+	userIDValue, exists := ctx.Get("user_id")
+	if !exists {
+		utils.Error("User ID not found in context")
+		ctx.JSON(http.StatusUnauthorized, gin.H{"error": "用户未认证"})
+		return
+	}
+	userID, ok := userIDValue.(uint)
+	if !ok {
+		utils.Error("Failed to convert user ID to uint")
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "用户ID类型错误"})
+		return
+	}
+	if err := c.folderService.MoveFolder(req.FolderID, req.ParentID, userID); err != nil {
+		utils.Error("Failed to move folder %d under parent %d for user %d: %v", req.FolderID, req.ParentID, userID, err)
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+		return
+	}
+	ctx.JSON(http.StatusOK, gin.H{"message": "Folder moved successfully"})
 }

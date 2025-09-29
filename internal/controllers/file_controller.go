@@ -19,11 +19,12 @@ import (
 )
 
 type FileController struct {
-	fileService    *services.FileService
-	folderService  *services.FolderService
-	storageService *services.StorageService
-	uploadService  *services.UploadService // 添加上传服务
-	uploadPath     string                  // 添加上传路径配置
+	fileService     *services.FileService
+	folderService   *services.FolderService
+	storageService  *services.StorageService
+	uploadService   *services.UploadService // 添加上传服务
+	uploadPath      string                  // 添加上传路径配置
+	transferManager *utils.FairTransferManager
 }
 
 func NewFileController(
@@ -34,11 +35,12 @@ func NewFileController(
 	uploadPath string,
 ) *FileController {
 	return &FileController{
-		fileService:    fileService,
-		folderService:  folderService,
-		storageService: storageService,
-		uploadService:  uploadService,
-		uploadPath:     uploadPath,
+		fileService:     fileService,
+		folderService:   folderService,
+		storageService:  storageService,
+		uploadService:   uploadService,
+		uploadPath:      uploadPath,
+		transferManager: utils.Manager,
 	}
 }
 
@@ -172,6 +174,14 @@ func (c *FileController) DownloadFile(ctx *gin.Context) {
 	}
 	defer fileStream.Close()
 
+	// 创建用户限速器
+	userLimiter := c.transferManager.GetUserLimiter(userID)
+	defer c.transferManager.UnregisterTransfer(userID)
+	var writer io.Writer
+	if userLimiter != nil {
+		writer = utils.NewFairRateLimitedWriter(ctx.Writer, userLimiter, utils.Manager.GetGlobalLimiter())
+	}
+
 	// 提供文件下载
 	utils.Info("Providing file download for '%s'", fileName)
 	ctx.Header("Content-Description", "File Transfer")
@@ -180,7 +190,7 @@ func (c *FileController) DownloadFile(ctx *gin.Context) {
 	ctx.Header("Content-Type", "application/octet-stream")
 
 	// 将文件流写入响应
-	_, err = io.Copy(ctx.Writer, fileStream)
+	_, err = io.Copy(writer, fileStream)
 	if err != nil {
 		utils.Error("Failed to write file to response: %v", err)
 		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to serve file"})
@@ -528,11 +538,17 @@ func (c *FileController) GetUploadProgress(ctx *gin.Context) {
 		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to get upload session"})
 		return
 	}
-
 	// 验证会话是否属于当前用户
 	if session.UserID != userID {
 		utils.Error("User %d does not have permission to access session %d", userID, sessionID)
 		ctx.JSON(http.StatusForbidden, gin.H{"error": "Forbidden"})
+		return
+	}
+
+	missingChunks, err := c.uploadService.GetMissingChunks(session.ID)
+	if err != nil {
+		utils.Error("Failed to get missing chunks: %v", err)
+		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "Failed to get missing chunks"})
 		return
 	}
 
@@ -548,6 +564,7 @@ func (c *FileController) GetUploadProgress(ctx *gin.Context) {
 		FileName:       session.FileName,
 		FileSize:       session.FileSize,
 		UploadedChunks: session.UploadedChunks,
+		MissingChunks:  missingChunks,
 		ChunkCount:     session.ChunkCount,
 		Progress:       progress,
 		Status:         session.Status,

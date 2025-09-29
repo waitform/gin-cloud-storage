@@ -40,6 +40,7 @@ func SetupRoutes(
 			folderGroup.GET("/root", folderController.GetRootFolders)
 			folderGroup.GET("/:id", folderController.GetFolder)
 			folderGroup.POST("/", folderController.CreateFolder)
+			folderGroup.PUT("/:id/move", folderController.MoveFolder)
 		}
 
 		// 文件相关路由

@@ -50,6 +50,7 @@ type UploadProgressResponse struct {
 	FileName       string `json:"file_name"`
 	FileSize       int64  `json:"file_size"`
 	UploadedChunks int    `json:"uploaded_chunks"`
+	MissingChunks  []int  `json:"missing_chunks"`
 	ChunkCount     int    `json:"chunk_count"`
 	Progress       int    `json:"progress"` // 进度百分比
 	Status         string `json:"status"`   // 上传状态: uploading/completed/failed/cancelled
